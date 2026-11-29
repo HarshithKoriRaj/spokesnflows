@@ -49,4 +49,4 @@ Milestone 2 remains in `report/milestone2.tex` and `report/milestone2.pdf`. Mile
 
 ## AI disclosure
 
-The full disclosure appears in `index.html`. In summary, Claude (Anthropic) and GitHub Copilot/MAI Code 2 Flash assisted with initial scripts, chart mockups, code scaffolds, and drafting. The team reviewed all data transformations and findings, selected final encodings, tested the visualizations, and owns the final interpretation and submission decisions.
+The full disclosure appears in `index.html`. In summary, Claude Opus 5.5 (Anthropic) and GitHub Copilot/MAI Code 2 Flash assisted with initial scripts, chart mockups, code scaffolds, and drafting. The team reviewed all data transformations and findings, selected final encodings, tested the visualizations, and owns the final interpretation and submission decisions.
