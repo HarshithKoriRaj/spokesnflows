@@ -117,6 +117,29 @@ python3 -m http.server 8000
 
 Then visit: `http://localhost:8000/milestone3/index.html`
 
+## Milestone 4 (second draft)
+
+The Milestone 4 report and second-draft D3 implementation are in [`milestone4/index.html`](milestone4/index.html).
+
+- [`milestone4/index.html`](milestone4/index.html) – report, visualizations, findings, contributions, and AI disclosure
+- [`milestone4/charts.js`](milestone4/charts.js) – D3 visualizations and interactions
+- [`milestone4/styles.css`](milestone4/styles.css) – responsive and accessible presentation
+- [`milestone4/README.md`](milestone4/README.md) – run instructions
+
+To run locally:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open `http://localhost:8000/milestone4/index.html`. This localhost address is only for testing on the local machine; GitHub repository access is the submission route.
+
+### Preserved milestone records
+
+- Milestone 2: [`report/milestone2.pdf`](report/milestone2.pdf) and [`milestones/milestone2.md`](milestones/milestone2.md)
+- Milestone 3: [`milestone3/index.html`](milestone3/index.html) and [`milestones/milestone3.md`](milestones/milestone3.md)
+- Milestone 4: [`milestone4/index.html`](milestone4/index.html)
+
 ## AI use
 
 We used Claude (Anthropic) to help write `scripts/download.py` and `scripts/build.py`, to run the first data checks,

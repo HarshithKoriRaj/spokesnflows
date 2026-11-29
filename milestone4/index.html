@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spokes & Flows — Milestone 4</title>
+  <meta name="description" content="Second-draft Citi Bike network analysis and D3 visualizations">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to report</a>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Team 2 · CS-GY 6313 B · Milestone 4</p>
+      <h1>Spokes &amp; Flows</h1>
+      <p class="deck">How New York moves on Citi Bike—and where its system accumulates pressure.</p>
+      <p class="authors">Harshith Kori Raj (hk4488) · Lakshmi Hukunda Raju (lh4140)</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Page sections">
+    <div class="wrap toc-inner">
+      <a href="#overview">Overview</a><a href="#q1">Q1</a><a href="#q2">Q2</a>
+      <a href="#q3">Q3</a><a href="#q4">Q4</a><a href="#q5">Q5</a>
+      <a href="#changes">Changes</a><a href="#contributions">Team</a><a href="#ai">AI use</a>
+    </div>
+  </nav>
+
+  <main id="main" class="wrap">
+    <section id="overview" class="report-section">
+      <p class="kicker">Introduction</p>
+      <h2>Where does the system struggle, and when?</h2>
+      <p>We examine <strong>11.824 million cleaned trips</strong> from January, July, and October 2025 for a network-planning audience. Our analysis compares rider timing, station net flow, neighborhood-to-neighborhood movement, weather associations, and optional bike-type differences. The three months preserve seasonal contrast but should not be interpreted as a full-year sample.</p>
+      <div class="stat-grid" aria-label="Project summary">
+        <div><strong>11.824M</strong><span>clean trips</span></div>
+        <div><strong>2,272</strong><span>stations</span></div>
+        <div><strong>3</strong><span>representative months</span></div>
+        <div><strong>4</strong><span>core questions</span></div>
+      </div>
+    </section>
+
+    <section id="q1" class="report-section">
+      <p class="kicker">Question 1</p>
+      <h2>When do people ride, and how do members and casual riders differ?</h2>
+      <p class="method"><strong>Metric:</strong> trips per day for each weekday-hour-rider combination. Public holidays are excluded from weekday exposure counts.</p>
+      <div class="toolbar">
+        <span id="q1-scale-label">Scale: trips per day</span>
+        <span class="legend-note">Shared scale within this chart · darker = more trips</span>
+      </div>
+      <div id="q1-chart" class="chart" role="img" aria-label="Heatmaps of hourly trip activity by rider type"></div>
+      <div class="finding"><strong>Answer.</strong> Members have the clearest weekday commute peaks, especially in the morning and evening. Casual riders are less concentrated, with broader midday and weekend activity. These are count-based patterns per day, not within-rider shares.</div>
+    </section>
+
+    <section id="q2" class="report-section">
+      <p class="kicker">Question 2</p>
+      <h2>Where and when do stations gain or lose bikes through trips?</h2>
+      <p class="method"><strong>Metric:</strong> arrivals minus departures per dock, averaged by day type, accumulated since midnight. This measures rider trips—not observed inventory or staff rebalancing.</p>
+      <div class="callout"><strong>Capacity limitation:</strong> A current November 2026 GBFS snapshot is applied to 2025 trips. Historical station capacity or opening/closure changes can distort this denominator. Stations with missing capacity remain visible.</div>
+      <div class="toolbar">
+        <label>Day type <select id="q2-day"><option value="weekday">Weekday</option><option value="weekend">Weekend</option></select></label>
+        <label>Hour <input id="q2-hour" type="range" min="0" max="23" value="8"><output id="q2-hour-output">08:00</output></label>
+      </div>
+      <div id="q2-chart" class="chart" role="img" aria-label="Zero-centered station net-flow ranked bar chart"></div>
+      <div class="toolbar station-toolbar">
+        <label>Selected station
+          <select id="q2-station"><option value="">Select a station</option></select>
+        </label>
+        <span id="q2-selected-note"></span>
+      </div>
+      <div id="q2-profile" class="chart" role="img" aria-label="Selected station arrivals and departures by hour"></div>
+      <div class="finding"><strong>Answer.</strong> Ranked net flows show that pressure is highly location- and time-specific. Selecting a station separates incoming and outgoing trips, making a nominally gaining or losing pattern much easier to interpret at its peak hours.</div>
+    </section>
+
+    <section id="q3" class="report-section">
+      <p class="kicker">Question 3</p>
+      <h2>Where do the trips behind that imbalance come from?</h2>
+      <p class="method"><strong>Metric:</strong> trips per day between 2020 neighborhood tabulation areas, grouped into AM peak, PM peak, other weekday hours, or weekend.</p>
+      <div class="toolbar">
+        <label>Period <select id="q3-period">
+          <option value="weekday_am_peak">Weekday AM peak</option>
+          <option value="weekday_pm_peak">Weekday PM peak</option>
+          <option value="weekday_other">Weekday other hours</option>
+          <option value="weekend">Weekend</option>
+        </select></label>
+        <label><input id="q3-crossings" type="checkbox"> Show borough crossings only</label>
+      </div>
+      <div id="q3-chart" class="chart" role="img" aria-label="Ranked neighborhood-to-neighborhood trips"></div>
+      <div class="finding"><strong>Answer.</strong> The busiest flows are mostly internal to neighborhoods or boroughs; the period filter makes directional demand visible. Borough-crossing flows are highlighted for context rather than treated as the dominant pattern.</div>
+    </section>
+
+    <section id="q4" class="report-section">
+      <p class="kicker">Question 4</p>
+      <h2>How are weather and season associated with ridership?</h2>
+      <p class="method"><strong>Normalization:</strong> each day's trips are divided by the average daily trip count in that month and expressed as a percent. The x-axis is daily Central Park high temperature.</p>
+      <div class="toolbar">
+        <label>Month <select id="q4-month"><option value="all">All months</option><option value="2025-01">January</option><option value="2025-07">July</option><option value="2025-10">October</option></select></label>
+      </div>
+      <div id="q4-chart" class="chart" role="img" aria-label="Daily temperature and normalized ridership scatter plots"></div>
+      <div class="finding"><strong>Answer.</strong> Temperature and ridership show a positive association, while the three selected months still confound seasonal and weather effects. This chart supports description of association; it does not establish causation.</div>
+    </section>
+
+    <section id="q5" class="report-section">
+      <p class="kicker">Optional question 5</p>
+      <h2>Do e-bike trips differ from classic-bike trips?</h2>
+      <p class="method"><strong>Metric:</strong> straight-line (not route) distance. Each 0.25-km bin is normalized to its bike type's trip share; the final bin is ≥8 km.</p>
+      <div id="q5-chart" class="chart" role="img" aria-label="Normalized straight-line distance histogram for bike types"></div>
+      <div class="finding"><strong>Answer.</strong> The distributions differ by bike type, with differences most apparent in the tails and medians. Straight-line distance is a conservative approximation and is not route distance.</div>
+    </section>
+
+    <section id="changes" class="report-section">
+      <p class="kicker">Milestone comparison</p>
+      <h2>What changed since Milestone 3</h2>
+      <ul class="change-list">
+        <li>Added explicit findings and answers for every domain question.</li>
+        <li>Reframed Q2 as a ranked, capacity-normalized trip-flow chart rather than a map.</li>
+        <li>Added station selection and an arrivals-versus-departures hourly profile for Q2.</li>
+        <li>Added borough-crossing filtering to Q3 and made direction labels explicit.</li>
+        <li>Clarified Q4's monthly normalization and descriptive association wording.</li>
+        <li>Converted Q5 from raw counts to normalized trip shares.</li>
+        <li>Added explicit capacity, missing-data, distance, and seasonal limitations.</li>
+        <li>Preserved Milestone 2 and Milestone 3 as separate records rather than overwriting them.</li>
+      </ul>
+    </section>
+
+    <section id="contributions" class="report-section">
+      <p class="kicker">Responsibilities</p>
+      <h2>Team contributions</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Area</th><th>Harshith Kori Raj</th><th>Lakshmi Hukunda Raju</th></tr></thead>
+          <tbody>
+            <tr><td>Data pipeline</td><td>Co-authored download/build logic and cleaning validation</td><td>Co-authored transformations and quality checks</td></tr>
+            <tr><td>Analysis</td><td>Q1, Q2, and station interpretation</td><td>Q3, Q4, and optional Q5 interpretation</td></tr>
+            <tr><td>D3 implementation</td><td>Q1/Q2 controls and chart structure</td><td>Q3/Q4/Q5 and written findings</td></tr>
+            <tr><td>Report and review</td><td>Technical review and final editing</td><td>Milestone narrative, README, and final editing</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="ai" class="report-section ai-section">
+      <p class="kicker">Required disclosure</p>
+      <h2>AI use statement</h2>
+      <p><strong>Tools/models.</strong> The team used Claude (Anthropic) in earlier stages and GitHub Copilot/MAI Code 2 Flash to help draft and edit repository code and explanatory text.</p>
+      <p><strong>Situations used.</strong> AI assistance supported initial data-cleaning scaffolding, chart mockups, boilerplate HTML/CSS/JavaScript, README wording, and report drafting.</p>
+      <p><strong>Division of work.</strong> AI primarily accelerated implementation and first-pass documentation. Team members reviewed raw and processed data, chose the final domain questions and chart encodings, checked repository output, revised generated text, and edited the final findings and interpretations.</p>
+      <p><strong>AI footprint.</strong> AI-assisted work comprised a substantial portion of drafting and scaffold code, but not the project design decisions or final verification: the team owns project scope, data checks, interpretation, and submission choices. AI-generated code was tested against the processed CSV files and revised where necessary.</p>
+      <p><strong>Notices.</strong> AI was disclosed beside reference mockups in Milestone 2 and in the Milestone 3/Milestone 4 repository materials. No AI tool is treated as a substitute for team-produced analysis or conclusions.</p>
+    </section>
+
+    <section class="report-section milestones">
+      <p class="kicker">Milestone record</p>
+      <h2>Submitted milestone records</h2>
+      <p><a href="../report/milestone2.pdf">Milestone 2 report and sketches</a> · <a href="../milestone3/index.html">Milestone 3 D3 first draft</a> · <a href="../milestone4/index.html">Milestone 4 second draft</a></p>
+    </section>
+  </main>
+
+  <footer><div class="wrap">Team 2 · Spokes &amp; Flows · Milestone 4</div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="charts.js"></script>
+</body>
+</html>
