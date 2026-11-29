@@ -13,7 +13,7 @@ This folder contains the Milestone 3 write-up and a runnable first-draft D3 view
 This write-up is intended to be viewed from the repository itself. After pushing to GitHub, open:
 
 ```text
-https://github.com/<your-username>/<your-repo>/blob/main/milestone3/index.html
+https://github.com/HarshithKoriRaj/spokesnflows/blob/main/milestone3/index.html
 ```
 
 or, if you prefer to run it locally for testing:
