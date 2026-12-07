@@ -137,7 +137,7 @@ def q3():
     ax.legend(handles=[Patch(color=BLUE, label="Within one borough"), Patch(color=ORANGE, label="Crosses a borough line")],
               loc="upper left", bbox_to_anchor=(0, -0.13), ncol=2)
     ax.set_xlim(0, 280)
-    ax.set_title("Top morning-peak flows between neighborhoods", loc="left")
+    ax.set_title("Busiest morning-peak neighborhood pairs", loc="left")
     save(fig, "q3_flows")
 
 

@@ -13,52 +13,87 @@
     <div class="wrap">
       <p class="eyebrow">Team 2 · CS-GY 6313 B · Final project</p>
       <h1>Spokes &amp; Flows</h1>
-      <p class="deck">How New York moves on Citi Bike—and where its system accumulates pressure.</p>
+      <p class="deck">Where does New York's Citi Bike system struggle, and when?</p>
       <p class="authors">Harshith Kori Raj (hk4488) · Lakshmi Hukunda Raju (lh4140)</p>
     </div>
   </header>
 
   <nav class="toc" aria-label="Page sections">
     <div class="wrap toc-inner">
-      <a href="#overview">Overview</a><a href="#q1">Q1</a><a href="#q2">Q2</a>
+      <a href="#overview">Problem</a><a href="#data">Data</a><a href="#q1">Q1</a><a href="#q2">Q2</a>
       <a href="#q3">Q3</a><a href="#q4">Q4</a><a href="#q5">Q5</a>
-      <a href="#synthesis">Takeaways</a><a href="#limits">Limits</a><a href="#testing">Testing</a><a href="#contributions">Team</a><a href="#ai">AI use</a>
+      <a href="#synthesis">Takeaways</a><a href="#limits">Limits</a><a href="#feedback">M4 feedback</a><a href="#testing">Testing</a><a href="#contributions">Team</a><a href="#ai">AI use</a>
     </div>
   </nav>
 
   <main id="main" class="wrap">
     <section id="overview" class="report-section">
-      <p class="kicker">Introduction</p>
-      <h2>Where does the system struggle, and when?</h2>
-      <p>We examine <strong>11.824 million cleaned trips</strong> from January, July, and October 2025 for a network-planning audience. Our analysis compares rider timing, station net flow, neighborhood-to-neighborhood movement, weather associations, and optional bike-type differences. The three months preserve seasonal contrast but should not be interpreted as a full-year sample.</p>
-      <div class="stat-grid" aria-label="Project summary">
-        <div><strong>11.824M</strong><span>clean trips</span></div>
-        <div><strong>2,272</strong><span>stations</span></div>
-        <div><strong>3</strong><span>representative months</span></div>
-        <div><strong>4</strong><span>core questions</span></div>
+      <p class="kicker">Problem statement and context</p>
+      <h2>A bike-share trip only works if there is a bike at the start and a free dock at the end</h2>
+      <p>Citi Bike is New York City's public bike-share system, operated by Lyft under an agreement with the NYC Department of Transportation (DOT). In our data it has about <strong>2,200 docking stations</strong> in Manhattan, Brooklyn, Queens and the Bronx and carries about <strong>127,000 trips on an average day</strong> across our three months, from about 68,000 in January to 160,000 in July. For most of these riders it is part of the daily commute, not a leisure activity.</p>
+      <p>Every trip moves one bike from one station to another. When many people ride in the same direction at the same time, as they do on weekday mornings from home to work, bikes pile up at some stations and run out at others. A rider who finds an <strong>empty station</strong> has to walk, wait or take another mode. A rider who finds a <strong>full station</strong> cannot end the trip and has to search for a free dock nearby. The operator fixes this by moving bikes by truck and van, by paying riders to move bikes, and by staffing busy stations with valets. Each of these costs money, so it has to be targeted at the right stations at the right hours.</p>
+      <p><strong>Who this is for.</strong> We write for a <strong>network planner</strong>: DOT or operator planning staff, or a community board reviewing station proposals. These readers decide where to add docks or stations, when and where to schedule rebalancing, how to size crews by season and weather, and how e-bikes change demand. They need to know <em>where</em> the system is under strain, <em>when</em> that strain peaks, and <em>why</em>.</p>
+      <p><strong>Main question: where does the system struggle, and when?</strong> We split it into five questions, each building on the one before:</p>
+      <div class="qmap" aria-label="How the questions fit together">
+        <div><b>Q1 · When</b>When do members and casual riders ride? This sets the timing of demand.</div>
+        <div><b>Q2 · Where and when</b>Which stations gain or lose bikes through trips, and by what hour? This locates the strain.</div>
+        <div><b>Q3 · Between which places</b>Which neighborhood-to-neighborhood trips are most common at each time of day? This shows the trips behind Q2.</div>
+        <div><b>Q4 · How much</b>How do season and weather raise or cut the load? This scales the problem.</div>
+        <div><b>Q5 · What is changing</b>Do e-bike trips differ? This shows where demand is heading.</div>
       </div>
+      <p><strong>How to read this page.</strong> Each question has a short method note, an interactive chart, and an answer in four parts: <em>what to look at</em> in the chart, <em>the answer</em> with numbers, <em>why it happens</em>, and <em>what it means for planners</em>. Hover any mark for exact values.</p>
+    </section>
+
+    <section id="data" class="report-section">
+      <p class="kicker">Data and definitions</p>
+      <h2>11.8 million trips from three months of 2025</h2>
+      <div class="stat-grid" aria-label="Project summary">
+        <div><strong>11.824M</strong><span>cleaned trips</span></div>
+        <div><strong>2,272</strong><span>stations</span></div>
+        <div><strong>3</strong><span>months: Jan, Jul, Oct 2025</span></div>
+        <div><strong>93</strong><span>days of weather</span></div>
+      </div>
+      <p><strong>Sources.</strong> Citi Bike trip histories (Lyft public data), station dock capacity from the Citi Bike GBFS feed, NYC 2020 Neighborhood Tabulation Areas (NYC Open Data) and NOAA daily weather for Central Park. January, July and October give one winter, one summer and one shoulder month, which keeps the data small enough to process while keeping the seasonal contrast.</p>
+      <p><strong>Cleaning.</strong> We kept trips of 1 minute to 3 hours, dropped trips to or from depots and test docks, merged station IDs that were written two ways, and counted public holidays as weekend days. Details are in the repository README.</p>
+      <ul class="change-list">
+        <li><strong>Trips per day:</strong> trip counts divided by the number of days of that kind, so weekdays and weekends can be compared fairly.</li>
+        <li><strong>Net trips per dock:</strong> (arrivals − departures) ÷ the station's docks, added up from midnight. −0.5 means that since midnight the station has lost bikes equal to half its docks <em>through riders' trips</em>. This measures pressure from riders, not stock on hand, because the operator's own bike moves are not in the public data.</li>
+        <li><strong>Neighborhood:</strong> a 2020 Neighborhood Tabulation Area (NTA), the city's standard planning unit. Stations fall in 122 of them.</li>
+        <li><strong>Time periods (Q3):</strong> weekday AM peak 07:00–09:59, weekday PM peak 16:00–18:59, other weekday hours, and weekend/holiday.</li>
+      </ul>
     </section>
 
     <section id="q1" class="report-section">
       <p class="kicker">Question 1</p>
       <h2>When do people ride, and how do members and casual riders differ?</h2>
-      <p class="method"><strong>Metric:</strong> trips per day for each weekday-hour-rider combination. Public holidays are excluded from weekday exposure counts.</p>
+      <p class="method"><strong>Metric:</strong> average trips per day for each day-of-week × hour × rider type. Members hold an annual membership; casual riders buy single rides or day passes. Public holidays are left out of the weekday counts.</p>
       <div class="toolbar">
         <span id="q1-scale-label">Scale: trips per day</span>
-        <span class="legend-note">Shared scale within this chart · darker = more trips</span>
+        <span class="legend-note">Both panels share one colour scale · darker = more trips</span>
       </div>
       <div id="q1-chart" class="chart" role="img" aria-label="Heatmaps of hourly trip activity by rider type"></div>
-      <div class="finding"><strong>Answer.</strong> Members (83% of trips) ride like commuters: on an average weekday they make about <strong>9,600 trips/day in the 08:00 hour</strong> and <strong>11,500 at 17:00</strong>, versus about 5,300 at 13:00. The single busiest cell is Wednesday 17:00 (≈12,900 trips/day). Casual riders have no morning peak (≈900 at 08:00) and build steadily to a late-afternoon high; their busiest cell is <strong>Saturday 15:00</strong>. Weekends carry 37% of casual riders' weekly trips but only 24% of members'. Read the two panels as daily counts on a shared scale, not as within-group shares.</div>
+      <div class="answer-grid">
+        <div><h3>What to look at</h3><p>In the <strong>Members</strong> panel, find the two dark vertical bands at 08:00 and 17:00 on Monday–Friday, and how they fade at the weekend. In the <strong>Casual</strong> panel there is no morning band; its darkest cells are weekend afternoons. The casual panel is paler overall because casual riders make only 17% of trips and the scale is shared.</p></div>
+        <div><h3>Answer</h3><p>Members (83% of trips) ride like commuters: on an average weekday about <strong>9,600 trips/day in the 08:00 hour</strong> and <strong>11,500 at 17:00</strong>, against about 5,300 at 13:00. The busiest cell is Wednesday 17:00 (≈12,900 trips/day). Casual riders have no morning peak (≈900 at 08:00), and their busiest cell is <strong>Saturday 15:00</strong>. Weekends hold 37% of casual riders' weekly trips but only 24% of members'.</p></div>
+        <div><h3>Why it happens</h3><p>A membership pays off for people who ride often, so members are mostly regular commuters whose trips follow office hours. The evening peak is higher than the morning one because evening trips also include errands and social trips after work. Casual riders are more often visitors and leisure riders, who ride when they have free time: afternoons and weekends.</p></div>
+        <div><h3>For planners</h3><p>Most of the system's demand comes in two short weekday windows, so any strain will be concentrated in those hours. Q2 tests this station by station.</p></div>
+      </div>
     </section>
 
     <section id="q2" class="report-section">
       <p class="kicker">Question 2</p>
       <h2>Where and when do stations gain or lose bikes through trips?</h2>
-      <p class="method"><strong>Metric:</strong> arrivals minus departures per dock, averaged by day type, accumulated since midnight. This measures rider trips—not observed inventory or staff rebalancing.</p>
-      <div class="callout"><strong>Capacity limitation:</strong> A current November 2026 GBFS snapshot is applied to 2025 trips. Historical station capacity or opening/closure changes can distort this denominator. Stations with missing capacity remain visible.</div>
+      <p class="method"><strong>Metric:</strong> net trips per dock, added up from midnight and averaged over all weekdays (or weekend days). The ranked chart shows the 10 stations gaining most (blue) and the 10 losing most (red) by the end of the chosen hour. Click a bar, or pick a station below, to see its hourly arrivals and departures.</p>
+      <div class="callout"><strong>Capacity limitation:</strong> dock counts come from a November 2026 GBFS snapshot applied to 2025 trips. If a station has been resized since then, its per-dock value is off. Stations with no capacity are left out of the ranking.</div>
       <div class="toolbar">
         <label>Day type <select id="q2-day"><option value="weekday">Weekday</option><option value="weekend">Weekend</option></select></label>
-        <label>Hour <input id="q2-hour" type="range" min="0" max="23" value="8"><output id="q2-hour-output">08:00</output></label>
+        <label>Up to hour <input id="q2-hour" type="range" min="0" max="23" value="10"><output id="q2-hour-output">00:00–10:59</output></label>
+        <span class="legend-note"><span class="swatch" style="background:#c44f48"></span>losing bikes <span class="swatch" style="background:#2f6f9f;margin-left:8px"></span>gaining bikes</span>
+      </div>
+      <div class="toolbar">
+        <span class="legend-note">Worked examples:</span>
+        <button class="btn" type="button" data-example="E 20 St & FDR Dr" data-hour="10">E 20 St &amp; FDR Dr · weekday · by 11:00 (losing)</button>
+        <button class="btn" type="button" data-example="Dock 72 Way & Market St" data-hour="10">Dock 72 Way &amp; Market St · weekday · by 11:00 (gaining)</button>
       </div>
       <div id="q2-chart" class="chart" role="img" aria-label="Zero-centered station net-flow ranked bar chart"></div>
       <div class="toolbar station-toolbar">
@@ -68,53 +103,77 @@
         <span id="q2-selected-note"></span>
       </div>
       <div id="q2-profile" class="chart" role="img" aria-label="Selected station arrivals and departures by hour"></div>
-      <div class="finding"><strong>Answer.</strong> Imbalance is a <strong>weekday-morning, residential-to-office</strong> problem. By 11:00 on a weekday, 219 of 2,208 stations have gained or lost riders' trips equal to at least half their docks. The biggest losers are in residential Manhattan (E 20 St &amp; FDR Dr, W 50 St &amp; 9 Ave, W 84 St &amp; Amsterdam Ave, E 7 St &amp; Ave C: each about −0.85 trips per dock). The biggest gainers are job centres: Dock 72 Way in the Brooklyn Navy Yard (+3.3 per dock), North Moore St in Tribeca (+2.5), and East Midtown (+1.7). At the neighborhood level, the East Village loses about 770 trips/day during 07:00–09:59 while Midtown–Times Square gains about 1,150; the evening peak reverses both. By midnight these swings mostly cancel out (no station is beyond ±0.43 per dock), so the stress falls within the day rather than accumulating over it. At 11:00 the average weekend swing is about a third of the weekday one (0.06 vs 0.18 trips per dock).</div>
+      <div class="answer-grid">
+        <div><h3>What to look at</h3><p>The page opens on the worked example: <strong>Weekday, 00:00–10:59, E 20 St &amp; FDR Dr</strong> (Stuyvesant Town, 63 docks). In the ranking it is the longest red bar, at <strong>−0.88 trips per dock</strong>. In its hourly profile below, the red departures line stands far above the blue arrivals line from 06:00 to 09:00, and the two lines swap places after 16:00. Then drag the hour slider from 06 to 11 and watch the bars grow, and switch to Weekend to see them shrink.</p></div>
+        <div><h3>Answer</h3><p>At E 20 St &amp; FDR Dr, riders take about <strong>22 bikes in the 07:00 hour and 25 in the 08:00 hour</strong> while only 6–7 arrive. By 11:00 the station has lost about <strong>55 bikes net, close to its full 63 docks</strong>. Without staff refilling it, it would be empty for most of the morning. At 17:00, 28 bikes arrive and 16 leave, and by midnight the net is back to −0.06. The opposite case is <strong>Dock 72 Way &amp; Market St</strong> in the Brooklyn Navy Yard (22 docks): 28 arrivals and 1 departure in the 08:00 hour, <strong>+3.3 per dock by 11:00</strong>, about 72 bikes into 22 docks. That is only possible if staff clear bikes or run a valet there. Across the system, <strong>219 of 2,208 stations</strong> swing by at least half their docks by 11:00 on a weekday. At 11:00 the average weekend swing is about a third of the weekday one (0.06 vs 0.18 per dock).</p></div>
+        <div><h3>Why it happens</h3><p>The losing stations sit in dense residential areas: Stuyvesant Town, the East Village, the Upper West Side and Hell's Kitchen. Several are a long walk from the subway, which makes a bike the quickest way to work. The gaining stations sit in job centres: Midtown, Tribeca and the Navy Yard, a large workplace with no subway stop. The same people ride back in the evening, so the stress happens within the day and mostly cancels out by midnight: no station is beyond ±0.43 per dock at 23:59.</p></div>
+        <div><h3>For planners</h3><p>The problem is not too few bikes over the whole day but the wrong number in the wrong place for about four hours. Residential stations need bikes added before about 07:00, and job-centre stations need space cleared or valets from about 08:00. Both reverse after 16:00.</p></div>
+      </div>
     </section>
 
     <section id="q3" class="report-section">
       <p class="kicker">Question 3</p>
-      <h2>Where do the trips behind that imbalance come from?</h2>
-      <p class="method"><strong>Metric:</strong> trips per day between 2020 neighborhood tabulation areas, grouped into AM peak, PM peak, other weekday hours, or weekend.</p>
+      <h2>Which neighborhood-to-neighborhood trips are most common at different times of day?</h2>
+      <p class="method"><strong>Metric:</strong> average trips per day from one 2020 neighborhood (NTA) to another, for each time period. The chart ranks the 15 busiest <em>origin → destination</em> pairs. It is a ranking of pairs, not a map of routes. Trips that start and end in the same neighborhood are hidden by default because they do not move bikes between areas.</p>
       <div class="toolbar">
         <label>Period <select id="q3-period">
-          <option value="weekday_am_peak">Weekday AM peak</option>
-          <option value="weekday_pm_peak">Weekday PM peak</option>
+          <option value="weekday_am_peak">Weekday AM peak (07:00–09:59)</option>
+          <option value="weekday_pm_peak">Weekday PM peak (16:00–18:59)</option>
           <option value="weekday_other">Weekday other hours</option>
-          <option value="weekend">Weekend</option>
+          <option value="weekend">Weekend and holidays</option>
         </select></label>
-        <label><input id="q3-crossings" type="checkbox"> Show borough crossings only</label>
+        <label><input id="q3-crossings" type="checkbox"> Only pairs that cross a borough line</label>
+        <label><input id="q3-same" type="checkbox"> Include trips within one neighborhood</label>
+        <span class="legend-note"><span class="swatch" style="background:#2f6f9f"></span>same borough <span class="swatch" style="background:#e69b3a;margin-left:8px"></span>crosses a borough line</span>
       </div>
-      <div id="q3-chart" class="chart" role="img" aria-label="Ranked neighborhood-to-neighborhood trips"></div>
-      <div class="finding"><strong>Answer.</strong> Citi Bike is a short-hop, same-borough system. About 21–23% of trips start and end in the same neighborhood, and only <strong>9–10% cross a borough line</strong> in any period (6–7% cross the East River). The AM-peak corridors run into Midtown: Chelsea–Hudson Yards → Flatiron/Union Square (≈240 trips/day) and Hell's Kitchen → Times Square (≈227). In the PM peak the same pairs reverse, which is the trip-level cause of the Q2 imbalance. On weekends Williamsburg ↔ Greenpoint is the top pair (≈880 trips/day each way). The strongest borough crossing is Greenpoint ↔ Long Island City over the Pulaski Bridge, not a Manhattan bridge.</div>
+      <div id="q3-chart" class="chart" role="img" aria-label="Ranked neighborhood-to-neighborhood trips per day"></div>
+      <div class="answer-grid">
+        <div><h3>What to look at</h3><p>Start at <strong>Weekday AM peak</strong> and note the top pairs: most of them end in Midtown, Flatiron, Greenwich Village or Tribeca. Switch to <strong>PM peak</strong>: the same pairs come back reversed. Then tick <strong>Only pairs that cross a borough line</strong>. The bars become orange and much shorter, and the top one is not a Manhattan bridge.</p></div>
+        <div><h3>Answer</h3><p>In the AM peak the busiest pairs are <strong>Chelsea–Hudson Yards → Flatiron/Union Square (≈240 trips/day)</strong>, Chelsea → Times Square (≈231) and Hell's Kitchen → Times Square (≈227). In the PM peak they reverse: Times Square → Chelsea (≈286), Flatiron → Chelsea (≈281), Times Square → Hell's Kitchen (≈256). About 21–23% of trips stay within one neighborhood, and only <strong>9–10% cross a borough line</strong> in any period. The top crossing is Greenpoint → Long Island City (≈115/day in the AM peak). On weekends the leader is Williamsburg ↔ Greenpoint (≈880/day each way). Even the 15 busiest pairs carry only about <strong>11% of AM-peak trips</strong>.</p></div>
+        <div><h3>Why it happens</h3><p>Chelsea and Hell's Kitchen are dense residential neighborhoods next to Midtown's offices. Trips of 1–3 km there are too short to be worth a subway ride but long to walk, which is ideal for a bike. Crossing a borough usually means a long bridge climb, so few riders do it. Greenpoint–Long Island City is the exception because the short, flat Pulaski Bridge links them directly.</p></div>
+        <div><h3>For planners</h3><p>These short one-way commutes are the trips that empty residential stations and fill Midtown ones in Q2. Because the top pairs cover only about a tenth of peak trips, the imbalance is the sum of many small one-way pairs, not a few corridors. Rebalancing should therefore be planned per station (Q2) rather than per route.</p></div>
+      </div>
     </section>
 
     <section id="q4" class="report-section">
       <p class="kicker">Question 4</p>
       <h2>How are weather and season associated with ridership?</h2>
-      <p class="method"><strong>Normalization:</strong> each day's trips are divided by the average daily trip count in that month and expressed as a percent. The x-axis is daily Central Park high temperature.</p>
+      <p class="method"><strong>Normalization:</strong> each day's trips are shown as a percent of that month's average day, separately for members and casual riders. This removes the seasonal level, so days can be compared within a month. The x-axis is the Central Park daily high temperature.</p>
       <div class="toolbar">
         <label>Month <select id="q4-month"><option value="all">All months</option><option value="2025-01">January</option><option value="2025-07">July</option><option value="2025-10">October</option></select></label>
+        <span class="legend-note">Each dot is one day · solid dots = rain or snow that day · faded dots = dry</span>
       </div>
       <div id="q4-chart" class="chart" role="img" aria-label="Daily temperature and normalized ridership scatter plots"></div>
-      <div class="finding"><strong>Answer.</strong> Season sets the level and rain sets the day. Average daily trips were 68,500 in January, 152,400 in October and 160,500 in July. Across the three months the daily high explains most of the variation (r = 0.82), but that figure mixes season with weather. <em>Within</em> a month, warmth helps in January and October (r ≈ 0.4) and does nothing in July (r ≈ −0.05). Precipitation is the more consistent signal (r = −0.32, −0.48 and −0.76). On the 10 days with ≥0.25 in of rain, ridership averaged 74% of its month's norm, against 104% on dry days. The lowest day was Columbus Day in heavy rain (13 Oct, 40% of normal). These are associations, not causal estimates.</div>
+      <div class="answer-grid">
+        <div><h3>What to look at</h3><p>Pick <strong>July</strong>: the dots form a flat band with no upward slope, so heat barely matters, while the heavy-rain day of 14 July sits near the bottom (71%). Pick <strong>October</strong> and find the lowest dot, 13 October (Columbus Day with heavy rain, 40% of normal). Compare the two panels: the casual riders' dots spread further from 100%.</p></div>
+        <div><h3>Answer</h3><p><strong>Season sets the level and rain sets the day.</strong> Average daily trips were 68,500 in January, 152,400 in October and 160,500 in July. Within a month, warmth helps in January and October (r ≈ 0.4) and does nothing in July (r ≈ −0.05). Rain is the more consistent signal (r = −0.32, −0.48 and −0.76). On the 10 days with ≥0.25 in of rain, ridership averaged <strong>74% of its month's norm</strong>, against 104% on dry days. Casual riders dropped further (63%) than members (77%).</p></div>
+        <div><h3>Why it happens</h3><p>Many commutes happen whatever the weather, but rain makes riding unpleasant and less safe, and the subway is an easy alternative. That is why members drop less than casual riders, whose trips are optional. In winter each extra degree makes riding more comfortable; in July it is warm enough already. These are associations from three months, not causal estimates.</p></div>
+        <div><h3>For planners</h3><p>Plan fleet size and staffing by season, and use the daily forecast for day-to-day shifts. Rainy days, 25–30% below normal, are predictable slack for maintenance and rebalancing work.</p></div>
+      </div>
     </section>
 
     <section id="q5" class="report-section">
       <p class="kicker">Optional question 5</p>
       <h2>Do e-bike trips differ from classic-bike trips?</h2>
-      <p class="method"><strong>Metric:</strong> straight-line (not route) distance. Each 0.25-km bin is normalized to its bike type's trip share; the final bin is ≥8 km.</p>
+      <p class="method"><strong>Metric:</strong> straight-line (not route) distance between start and end stations, in 0.25 km bins. Each line shows the share of that bike type's trips in each bin, so the two lines are comparable even though e-bikes carry more trips. The last bin is ≥8 km.</p>
+      <div class="toolbar"><span class="legend-note"><span class="swatch" style="background:#e69b3a"></span>e-bike <span class="swatch" style="background:#2f6f9f;margin-left:8px"></span>classic bike</span></div>
       <div id="q5-chart" class="chart" role="img" aria-label="Normalized straight-line distance histogram for bike types"></div>
-      <div class="finding"><strong>Answer.</strong> E-bikes now carry <strong>71% of all trips</strong>, at the same share in every month, and they are used for longer trips. For members the median straight-line distance is 1.63 km on an e-bike versus 1.06 km on a classic bike (+54%), and the 90th percentile is 4.4 km versus 3.1 km. The median duration rises only from 7.5 to 8.5 minutes. In effect, e-bikes extend members' reach by about half while adding about a minute. Distances are straight-line, so real route lengths are longer.</div>
+      <div class="answer-grid">
+        <div><h3>What to look at</h3><p>Find where the lines cross, at about 1.5 km. To the left, the blue classic-bike line is higher: short hops. To the right, the orange e-bike line is higher and stays higher all the way to the ≥8 km bin.</p></div>
+        <div><h3>Answer</h3><p>E-bikes now carry <strong>71% of all trips</strong>, at the same share in every month. For members the median straight-line trip is <strong>1.63 km on an e-bike vs 1.06 km on a classic bike (+54%)</strong>, and the 90th percentile is 4.4 km vs 3.1 km. The median ride takes only about a minute longer (8.5 vs 7.5 min).</p></div>
+        <div><h3>Why it happens</h3><p>Pedal assist removes most of the effort, especially on bridges and hills, so riders take e-bikes for trips they would not pedal and arrive at about the same time.</p></div>
+        <div><h3>For planners</h3><p>As e-bikes take over, trips get longer and more of them cross neighborhood lines. That spreads demand over a wider area and adds charging demand at popular destinations. Distances are straight-line, so real routes are longer.</p></div>
+      </div>
     </section>
 
     <section id="synthesis" class="report-section">
       <p class="kicker">Synthesis</p>
       <h2>Where the system struggles, and when</h2>
-      <p>Together, the five views tell one story. Members commute (Q1). Those commutes run from residential neighborhoods such as the East Village, the Upper West Side, Hell's Kitchen and Greenpoint to Midtown, Tribeca, the Financial District and the Navy Yard (Q3). That drains docks at one end and fills them at the other by mid-morning (Q2). The pattern reverses each evening and mostly evens out by midnight. Season sets the overall load and rain cuts it sharply on the day (Q4). E-bikes, now most trips, make each trip longer (Q5).</p>
+      <p>Together, the five views tell one story. Members commute (Q1). Their trips are short one-way hops from residential neighborhoods such as the East Village, Stuyvesant Town, the Upper West Side, Chelsea, Hell's Kitchen and Greenpoint into Midtown, Flatiron, Tribeca and the Navy Yard (Q3). That drains docks at one end and fills them at the other by mid-morning, and about 220 stations swing by half their capacity or more (Q2). The pattern reverses each evening and mostly evens out by midnight. Season sets the overall load and rain cuts it on the day (Q4). E-bikes, now most trips, make each trip about half again as long (Q5).</p>
       <ul class="change-list">
-        <li><strong>Time rebalancing to the commute, not the day.</strong> Because net flow mostly cancels by midnight, the useful window for moving bikes is roughly 06:00–10:00 and 16:00–19:00 on weekdays.</li>
-        <li><strong>Prioritize a short list of stations.</strong> The roughly 220 stations that swing by half their capacity before 11:00 are concentrated in a handful of Manhattan neighborhoods and the Navy Yard. Docks or valet service there should do the most good.</li>
-        <li><strong>Plan for longer e-bike trips.</strong> With 71% of trips on e-bikes reaching about 50% farther, flows between neighborhoods (and charging demand at destination clusters) will keep growing.</li>
+        <li><strong>Time rebalancing to the commute, not the day.</strong> Net flow mostly cancels by midnight, so the useful windows for moving bikes are about 06:00–10:00 and 16:00–19:00 on weekdays.</li>
+        <li><strong>Prioritize a short list of stations.</strong> The roughly 220 stations that swing by half their capacity before 11:00 are concentrated in a few Manhattan neighborhoods and the Navy Yard. Extra docks or valet service there should do the most good.</li>
+        <li><strong>Plan for longer e-bike trips.</strong> With 71% of trips on e-bikes going about 50% farther, trips between neighborhoods and charging demand at destination clusters will keep growing.</li>
         <li><strong>Use the weather forecast.</strong> Rainy days run 25–30% below normal, which is predictable slack for maintenance and rebalancing crews.</li>
       </ul>
     </section>
@@ -131,27 +190,33 @@
       </ul>
     </section>
 
-    <section id="changes" class="report-section">
+    <section id="feedback" class="report-section">
       <p class="kicker">Milestone comparison</p>
-      <h2>What changed since Milestone 4</h2>
-      <ul class="change-list">
-        <li>Replaced the qualitative answers with specific values computed from the processed tables for every question.</li>
-        <li>Added a synthesis section that connects Q1–Q5 to the main question and to planning recommendations.</li>
-        <li>Collected the limitations in one section.</li>
-        <li>Pinned the D3 library version so the page renders the same way in the future.</li>
-      </ul>
+      <h2>How we addressed the Milestone 4 feedback</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Feedback</th><th>What we changed</th></tr></thead>
+        <tbody>
+          <tr><td>The dashboard is not a standalone document; the problem statement and context from Milestone 1 are missing.</td><td>Added a full <a href="#overview">problem statement and context</a> section: what goes wrong for riders, how the operator responds, the audience and their decisions, and how the five questions build the answer. Added a <a href="#data">data and definitions</a> section.</td></tr>
+          <tr><td>Answers are surface-level; say what to look at, how the chart answers the question, and what drives the result.</td><td>Every question now has four parts: <em>what to look at</em>, <em>answer</em> (with numbers), <em>why it happens</em> and <em>for planners</em>.</td></tr>
+          <tr><td>Q2: name one station, day type and hour, and point to the hourly profile that explains it.</td><td>The page opens on E 20 St &amp; FDR Dr, weekday, by 11:00 (−0.88 per dock, about 55 bikes), with its profile selected. Example buttons switch to it and to Dock 72 Way &amp; Market St. The profile marks the chosen hour and its cumulative value. We also fixed a bug: the ranking had plotted each hour's net on its own, not the running total since midnight that its axis described, so it now matches the text.</td></tr>
+          <tr><td>Q3: the borough-crossings toggle gives a blank chart.</td><td>Fixed. The CSV stores <code>True</code>/<code>False</code> and the old code only matched lowercase <code>true</code>. The filter now works for every period.</td></tr>
+          <tr><td>Q3: the question implies a flow chart, but the chart ranks neighborhood pairs.</td><td>Reworded Q3 to "Which neighborhood-to-neighborhood trips are most common at different times of day?" and removed the word "flows". The chart now shows trips per day, hides same-neighborhood trips by default and labels its colours.</td></tr>
+          <tr><td>The AI disclosure is not specific enough.</td><td>Replaced it with a <a href="#ai">per-area table</a> naming the files, charts and report sections, the tool used, what the team did, what was kept or revised, and how it was checked.</td></tr>
+          <tr><td>Remember the separate write-up.</td><td>Submitted as <a href="../report/final_writeup.pdf">report/final_writeup.pdf</a>.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="legend-note">Also fixed: tooltips were placed with page coordinates on a fixed-position element, so they drifted off-screen after scrolling. They now follow the pointer.</p>
     </section>
 
     <section id="testing" class="report-section">
       <p class="kicker">Readability and verification</p>
       <h2>Implementation status and testing</h2>
-      <p>All five domain views are implemented with D3 and consume the committed processed CSV files. The page includes keyboard-visible navigation, labeled controls, text alternatives for chart regions, and responsive layouts with SVG viewboxes that scale on desktop and mobile screens.</p>
+      <p>All five views are built with D3 v7 and read the committed processed CSV files. The page has keyboard-visible navigation, labelled controls, text alternatives for chart regions, and SVG viewBoxes that scale on desktop and mobile screens.</p>
       <ul class="change-list">
-        <li><strong>Verified.</strong> The HTML, JavaScript, CSS, and processed CSV endpoints load successfully through a local static server.</li>
-        <li><strong>Verified interaction code.</strong> Q2 supports day/hour changes and station selection; Q3 supports period and borough-crossing filters; Q4 supports month filtering; Q5 includes normalized distance hover details.</li>
-        <li><strong>Responsive layout.</strong> The CSS uses a contained report width and a mobile breakpoint, so controls and tables reflow at narrow aspect ratios.</li>
-        <li><strong>Final visual check.</strong> The team opened the page in a desktop browser through a local static server before submission.</li>
-        <li><strong>No known blocking implementation issue.</strong> Data-loading failures are reported in the page rather than silently left blank.</li>
+        <li><strong>Data loading.</strong> The HTML, JavaScript, CSS and all six processed CSV files load through a local static server.</li>
+        <li><strong>Interactions.</strong> Q2 day type, hour slider, example buttons and station selection; Q3 period and both filters; Q4 month filter; hover tooltips on every chart.</li>
+        <li><strong>Numbers.</strong> Every number in the answers was computed from <code>data/processed/</code> and matches the chart tooltips.</li>
+        <li><strong>Errors.</strong> If a data file fails to load, the page shows an error message instead of an empty chart.</li>
       </ul>
     </section>
 
@@ -165,7 +230,7 @@
             <tr><td>Milestone 2</td><td><strong>Primary owner:</strong> data pipeline, cleaning logic, and M2 technical review</td><td><strong>Co-owner:</strong> report narrative, sketches, and M2 verification</td></tr>
             <tr><td>Milestone 3</td><td><strong>Co-owner:</strong> D3 implementation and feedback revisions</td><td><strong>Primary owner:</strong> D3 first-draft write-up, repository organization, and README</td></tr>
             <tr><td>Milestone 4</td><td><strong>Primary owner:</strong> final D3 implementation, data validation, and technical review</td><td><strong>Co-owner:</strong> report findings, milestone records, and final editing</td></tr>
-            <tr><td>Final</td><td colspan="2"><strong>Shared equally:</strong> final dashboard findings, poster, summary write-up, README and presentation</td></tr>
+            <tr><td>Final</td><td colspan="2"><strong>Shared equally:</strong> M4 feedback revisions, final dashboard findings, poster, summary write-up, README and presentation</td></tr>
             <tr><td>Shared work</td><td colspan="2">Both team members jointly selected the questions, reviewed interpretations, tested visualizations, and approved each submission.</td></tr>
           </tbody>
         </table>
@@ -175,7 +240,20 @@
     <section id="ai" class="report-section ai-section">
       <p class="kicker">Required disclosure</p>
       <h2>AI use statement</h2>
-      <p><strong>AI use statement.</strong> Both team members used Claude Opus 5.5 (Anthropic, including through Claude Code) and GitHub Copilot/MAI Code 2 Flash for data-processing scaffolding, chart mockups, HTML/CSS/JavaScript drafting, the poster figure script and layout, computing summary statistics for the final findings, README text, and report drafting. The team selected the project scope and chart encodings, reviewed and corrected AI-generated work, validated the processed data, and wrote the final findings and conclusions. AI primarily supported implementation and drafting, not final analysis or submission decisions.</p>
+      <p><strong>Models and who used them.</strong> Both team members used <strong>Claude Opus 5.5</strong> (Anthropic), in chat and through Claude Code, and <strong>GitHub Copilot / MAI Code 2 Flash</strong> (inline code completion in the editor). Copilot was used only for code completion. All text drafting, number computation and multi-file code changes listed below were done with Claude. Shares are qualitative estimates; we did not track exact usage.</p>
+      <div class="table-wrap"><table class="ai-table">
+        <thead><tr><th>Area and files</th><th>What AI did</th><th>What the team did</th><th>Kept or revised</th><th>How we checked</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Data processing</strong><br><code>scripts/download.py</code>, <code>scripts/build.py</code></td><td>Claude drafted both scripts, including the DuckDB SQL for the trip filters, station-ID merging, capacity join (by ID, then within 75 m), neighborhood spatial join, period buckets and cumulative net per dock. Copilot completed lines during edits.</td><td>Chose the datasets and months and set every cleaning rule and threshold; reviewed and ran all code.</td><td>Most code lines AI-drafted and kept after review; rules and parameters are ours.</td><td>Re-ran the pipeline; compared row counts with the raw files (README cleaning table); checked sample stations by hand (M2 report).</td></tr>
+          <tr><td><strong>Sketches</strong><br><code>sketches/q1–q5.jpg</code></td><td>Claude made static reference mockups from the processed data. These were not submitted, and no mockup code went into the dashboard.</td><td>Drew every submitted sketch by hand.</td><td>Submitted sketches are fully human-made.</td><td>n/a</td></tr>
+          <tr><td><strong>Dashboard code</strong><br><code>milestone3/</code>, <code>milestone4/</code>, <code>final/charts.js</code>, <code>final/styles.css</code></td><td>Claude drafted the D3 code that is in the submitted charts (Q1 heatmaps, Q2 ranking and station profile, Q3 pair ranking, Q4 scatter, Q5 step histogram), the controls (slider, day-type, period, month, station selector, filters, example buttons) and the page layout and CSS. In the final phase Claude Code made the Q3 filter fix, the Q2 worked example and the tooltip fix.</td><td>Chose every chart type, encoding, colour role and control; asked for each revision (M4: Q4 scale, station selection; final: the M4 feedback items).</td><td>Largely AI-written code, kept after review with targeted fixes.</td><td>Ran the page locally, used every control, compared tooltip values with the CSVs.</td></tr>
+          <tr><td><strong>Dashboard text</strong><br><code>final/index.html</code></td><td>Problem and context: Claude rewrote the team's Milestone 1–2 problem statement for this page. Answers, "why", "for planners", synthesis and limitations: Claude Code computed the numbers from <code>data/processed/</code> and drafted the text.</td><td>Wrote the original problem statement, audience and questions (M1–M2); supplied the contributions table; edited and approved every answer and recommendation.</td><td>Drafted text kept with edits; numbers kept only after checking.</td><td>Re-computed each number from the processed tables and matched it with the chart tooltips.</td></tr>
+          <tr><td><strong>Poster</strong><br><code>poster/poster.pdf</code>, <code>scripts/figures.py</code></td><td>Claude Code drafted the figure script, the poster layout and the first draft of the panel text.</td><td>Chose which findings and figures to show; reviewed wording and numbers; printing and mounting.</td><td>Layout and text mostly AI-drafted, edited by the team.</td><td>Checked every number against the dashboard and reviewed the printed PDF layout.</td></tr>
+          <tr><td><strong>Summary write-up</strong><br><code>report/final_writeup.pdf</code></td><td>Claude Code drafted §1 Problem space (from our M1–M2 framing), §3 Answers and conclusions, and §5 AI disclosure (from our account). §2 Questions and §4 Workload: AI only formatted the team's content.</td><td>Wrote the questions and the workload split; edited and approved all sections.</td><td>Drafted sections kept with edits.</td><td>Same number checks as the dashboard.</td></tr>
+          <tr><td><strong>README and Milestone 2 report</strong><br><code>README.md</code>, <code>report/milestone2.tex</code></td><td>Claude drafted README sections (run instructions, data tables, milestone list) and parts of the M2 report text; Claude Code restructured the final README.</td><td>Wrote and edited the M2 narrative; supplied data-access facts and contributions.</td><td>Drafted text kept with edits.</td><td>Checked every path, command and data-source note against the repository.</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Purpose.</strong> We used AI to speed up implementation (code, layout) and to draft text and compute summary statistics. The team set the scope, audience and questions, chose the visual encodings, reviewed and corrected all AI output, checked the data and numbers, and made every final interpretation and submission decision.</p>
     </section>
 
     <section class="report-section milestones">
