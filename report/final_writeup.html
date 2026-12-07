@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spokes &amp; Flows Final Write-up</title>
+<style>
+  @page { size: letter; margin: 0.7in 0.75in; }
+  body { font-family: "Charter", "Georgia", serif; font-size: 10.5pt; line-height: 1.42; color: #111; }
+  h1 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 22pt; margin: 0 0 2pt; color: #0d366b; }
+  h2 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 13pt; color: #0d366b; margin: 16pt 0 4pt; border-bottom: 1.2pt solid #0d366b; padding-bottom: 2pt; }
+  h3 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 11pt; margin: 12pt 0 3pt; }
+  .sub { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #52514e; font-size: 10pt; margin-bottom: 8pt; }
+  p { margin: 4pt 0; }
+  ul { margin: 3pt 0; padding-left: 16pt; } li { margin: 2pt 0; }
+  figure { margin: 6pt 0 4pt; break-inside: avoid; }
+  figure img { width: 100%; }
+  figure.half img { width: 70%; display: block; margin: 0 auto; }
+  figcaption { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 8.5pt; color: #52514e; }
+  .ans { background: #eef4fc; border-left: 3pt solid #2a78d6; padding: 5pt 8pt; margin: 5pt 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 9.5pt; margin: 4pt 0; }
+  th, td { border-bottom: 0.6pt solid #ccc; padding: 4pt 5pt; text-align: left; vertical-align: top; }
+  th { background: #f3f2ef; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  a { color: #1f5fa8; text-decoration: none; }
+  code { font-size: 9pt; }
+  .q-block { break-inside: avoid-page; }
+  .twocol { display: grid; grid-template-columns: 1.1fr 1fr; gap: 10pt; align-items: start; }
+</style>
+</head>
+<body>
+<h1>Spokes &amp; Flows: How New York Moves on Citi Bike</h1>
+<div class="sub">Final summary write-up · Team 2 · CS-GY 6313 B Information Visualization, NYU Tandon, Fall 2026<br>
+Harshith Kori Raj (hk4488) · Lakshmi Hukunda Raju (lh4140)</div>
+
+<h2>Links</h2>
+<ul>
+  <li><b>GitHub repository:</b> <a href="https://github.com/HarshithKoriRaj/spokesnflows">github.com/HarshithKoriRaj/spokesnflows</a></li>
+  <li><b>Interactive D3 dashboard (final):</b> <a href="https://github.com/HarshithKoriRaj/spokesnflows/tree/main/final"><code>final/index.html</code></a>. Run <code>python3 -m http.server 8000</code> from the repository root and open <code>http://localhost:8000/final/index.html</code>.</li>
+  <li><b>Poster (36 × 24 in):</b> <a href="https://github.com/HarshithKoriRaj/spokesnflows/blob/main/poster/poster.pdf"><code>poster/poster.pdf</code></a></li>
+  <li><b>Code:</b> <code>scripts/download.py</code>, <code>scripts/build.py</code> (data pipeline), <code>scripts/figures.py</code> (poster figures), <code>final/charts.js</code> (D3 views)</li>
+  <li><b>Previous milestones:</b> Milestone 2 report <code>report/milestone2.pdf</code>; Milestone 3 <code>milestone3/</code>; Milestone 4 <code>milestone4/</code>. The README lists the commit for each.</li>
+</ul>
+
+<h2>1. Problem space</h2>
+<p>Citi Bike is New York's bike-share network, with about 2,300 stations and roughly 12 million trips across the three months we studied. A bike-share trip works only if there is a bike at the start and an open dock at the end. Because riders move in one direction at rush hour, some stations empty while others fill up. Operators pay to truck bikes back, and riders who find no bike or no dock give up. Our main question is <b>where does the system struggle, and when?</b> The intended reader is a network planner, such as NYC DOT or a community board deciding where to add docks or focus rebalancing.</p>
+<p><b>Data.</b> We use Citi Bike trip histories for January, July and October 2025 (11.84M raw rows, 11.82M after cleaning), station capacity from the Citi Bike GBFS feed, 2020 Neighborhood Tabulation Areas from NYC City Planning, and NOAA daily Central Park weather. Python and DuckDB reduce the trips to small CSV tables, which the D3 dashboard and the poster figures read. Cleaning removed trips over 3 hours and trips to depots or test docks, and merged duplicate station IDs. Holidays are grouped with weekends.</p>
+
+<h2>2. Domain questions</h2>
+<table>
+  <tr><th>#</th><th>Question</th><th>View</th></tr>
+  <tr><td>Q1</td><td>When do people ride, and how do members and casual riders differ?</td><td>Day × hour heatmaps (dashboard); hourly profiles (poster)</td></tr>
+  <tr><td>Q2</td><td>Where and when do stations gain or lose bikes through trips (net trips per dock)?</td><td>Ranked bars with hour slider and station drill-down; station map</td></tr>
+  <tr><td>Q3</td><td>Where do the trips behind that imbalance come from?</td><td>Ranked neighborhood-to-neighborhood flows with period and borough filters</td></tr>
+  <tr><td>Q4</td><td>How much do weather and season change ridership?</td><td>Monthly levels; daily trips (% of month average) against temperature and rain</td></tr>
+  <tr><td>Q5 (optional)</td><td>Do e-bike trips differ from classic-bike trips?</td><td>Normalized distance distributions</td></tr>
+</table>
+
+<h2>3. Answers from the visualizations</h2>
+
+<div class="q-block">
+<h3>Q1 · Members commute; casual riders don't</h3>
+<figure class="half"><img src="../poster/figures/q1_profiles.png" alt="Hourly profiles"><figcaption>Average trips per day by hour, members vs casual riders, weekdays and weekends.</figcaption></figure>
+<div class="ans">Members make 83% of trips and show two sharp weekday peaks: about 9,600 trips/day in the 08:00 hour and 11,500 at 17:00, against about 5,300 at 13:00. Casual riders have no morning peak and are busiest on Saturday at 15:00. Weekends carry 37% of casual riders' weekly trips but only 24% of members'.</div>
+</div>
+
+<div class="q-block">
+<h3>Q2 · By 11:00, homes have emptied and offices have filled</h3>
+<figure class="half"><img src="../poster/figures/q2_map.png" alt="Net flow map" style="width:52%"><figcaption>Net trips per dock from midnight to 11:00, average weekday. Red stations lose bikes; blue stations gain them.</figcaption></figure>
+<figure><img src="../poster/figures/q2_rank.png" alt="Ranked stations" style="width:85%;display:block;margin:0 auto"><figcaption>Largest losses and gains by 11:00 on a weekday.</figcaption></figure>
+<div class="ans">Imbalance is a weekday-morning flow from homes to offices. By 11:00, 219 of 2,208 stations have gained or lost trips equal to at least half their docks. Residential Manhattan stations lose the most (E 20 St &amp; FDR Dr, W 50 St &amp; 9 Ave, W 84 St &amp; Amsterdam Ave: about −0.85 per dock). Job centres gain the most (Dock 72 Way, Brooklyn Navy Yard: +3.3; North Moore St, Tribeca: +2.5). By neighborhood, the East Village loses about 770 trips/day between 07:00 and 09:59 while Midtown–Times Square gains about 1,150; the evening peak reverses both. By midnight no station is beyond ±0.43 per dock, so the strain builds and clears within the day. Weekend swings are about a third of the weekday size.</div>
+</div>
+
+<div class="q-block">
+<h3>Q3 · Short hops into Midtown</h3>
+<figure class="half"><img src="../poster/figures/q3_flows.png" alt="Top flows"><figcaption>Top weekday morning-peak flows between neighborhoods; orange marks a borough crossing.</figcaption></figure>
+<div class="ans">Only 9–10% of trips cross a borough line in any period (6–7% cross the East River), and about 21–23% stay within one neighborhood. The morning corridors run into Midtown (Chelsea → Flatiron/Union Square ≈240/day; Hell's Kitchen → Times Square ≈227/day) and reverse in the evening, which is the trip-level cause of the Q2 imbalance. On weekends Williamsburg ↔ Greenpoint is the top pair (≈880/day each way). The busiest borough crossing is Greenpoint ↔ Long Island City, not a Manhattan bridge.</div>
+</div>
+
+<div class="q-block">
+<h3>Q4 · Season sets the level; rain sets the day</h3>
+<figure class="half"><img src="../poster/figures/q4_weather.png" alt="Weather"><figcaption>Average trips per day by month, and each day's trips as a percentage of its month's average against precipitation.</figcaption></figure>
+<div class="ans">Average daily trips were about 68,500 in January, 152,400 in October and 160,500 in July. Across months the daily high correlates strongly with trips (r = 0.82), but that mixes season with weather. Within a month, temperature matters in January and October (r ≈ 0.4) and not at all in July (r ≈ −0.05). Precipitation is the more consistent signal (r = −0.32, −0.48 and −0.76). Days with at least 0.25 in of rain averaged 74% of their month's norm, against 104% on dry days. These are associations, not causal estimates.</div>
+</div>
+
+<div class="q-block">
+<h3>Q5 · E-bikes carry most trips and go further</h3>
+<figure class="half"><img src="../poster/figures/q5_distance.png" alt="Distance"><figcaption>Share of each bike type's trips by straight-line distance (0.25 km bins).</figcaption></figure>
+<div class="ans">E-bikes carry 71% of trips, a similar share in every month. Members' median straight-line trip is 1.63 km on an e-bike and 1.06 km on a classic bike (+54%), with 90th percentiles of 4.4 km and 3.1 km. The median duration rises only from 7.5 to 8.5 minutes.</div>
+</div>
+
+<h3>Conclusions and recommendations</h3>
+<ul>
+  <li><b>Time rebalancing to the commute:</b> weekdays 06:00–10:00 and 16:00–19:00, since the imbalance mostly clears by midnight.</li>
+  <li><b>Prioritize about 220 stations</b>, concentrated in a few Manhattan neighborhoods and the Navy Yard, for extra docks or valet service.</li>
+  <li><b>Plan for longer e-bike trips:</b> more trips between neighborhoods and more charging demand where riders arrive.</li>
+  <li><b>Use rainy days</b> (25–30% below normal) for maintenance and rebalancing work.</li>
+</ul>
+<p><b>Limitations.</b> Net flow counts rider trips, not station inventory; staff rebalancing and actual empty or full events are not public. Dock capacity is a November 2026 snapshot applied to 2025 trips, and 63 NYC stations lack it. Three months cannot fully separate season from temperature. Q5 uses straight-line distance, which is shorter than the route ridden.</p>
+
+<h2>4. Workload breakdown</h2>
+<table>
+  <tr><th>Phase</th><th>Harshith Kori Raj</th><th>Lakshmi Hukunda Raju</th></tr>
+  <tr><td>Milestone 2</td><td><b>Primary:</b> data pipeline, cleaning logic, technical review</td><td><b>Co-owner:</b> report narrative, hand-drawn sketches, verification</td></tr>
+  <tr><td>Milestone 3</td><td><b>Co-owner:</b> D3 implementation, feedback revisions</td><td><b>Primary:</b> D3 first-draft write-up, repository organization, README</td></tr>
+  <tr><td>Milestone 4</td><td><b>Primary:</b> D3 second draft, data validation, technical review</td><td><b>Co-owner:</b> findings, milestone records, editing</td></tr>
+  <tr><td>Final</td><td colspan="2"><b>Shared equally:</b> final dashboard findings, poster, summary write-up, README and presentation</td></tr>
+  <tr><td>Throughout</td><td colspan="2">Both members chose the questions, reviewed every interpretation, tested the visualizations and approved each submission.</td></tr>
+</table>
+
+<h2>5. AI disclosure</h2>
+<p><b>Models used.</b> Both team members used <b>Claude Opus 5.5</b> (Anthropic, including through Claude Code) and <b>GitHub Copilot / MAI Code 2 Flash</b> throughout the project.</p>
+<table>
+  <tr><th>Part of the project</th><th>AI-aided</th><th>Human-made</th></tr>
+  <tr><td>Data pipeline (<code>download.py</code>, <code>build.py</code>)</td><td>Initial code scaffolding and first data checks</td><td>Cleaning rules, choice of months and datasets, review and testing of all code, validation against raw files</td></tr>
+  <tr><td>D3 dashboard (<code>milestone3/</code>, <code>milestone4/</code>, <code>final/</code>)</td><td>HTML/CSS/JS scaffolds and drafts of chart code</td><td>Question design, chart and encoding choices, interaction design, fixes and testing</td></tr>
+  <tr><td>Sketches (Milestone 2)</td><td>Reference mockups from processed data</td><td>All sketches were drawn by hand by the team</td></tr>
+  <tr><td>Poster and its figures (<code>poster/</code>, <code>scripts/figures.py</code>)</td><td>Figure script, poster layout code and first-draft panel text</td><td>Content selection, review of every figure and number, final wording and printing</td></tr>
+  <tr><td>Write-ups, README, presentation notes</td><td>Drafting of text and computation of summary statistics from the processed tables</td><td>Editing, checking each number against the data, final conclusions and recommendations</td></tr>
+</table>
+<p><b>Purpose.</b> We used AI mainly to speed up implementation (scaffolding code and layout) and to draft text. The team chose the project scope, questions and visual encodings, checked AI-produced code and numbers against the data, and is responsible for the final interpretation and every submission decision.</p>
+</body>
+</html>

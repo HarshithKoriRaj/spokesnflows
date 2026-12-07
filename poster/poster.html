@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spokes &amp; Flows Poster</title>
+<style>
+  @page { size: 36in 24in; margin: 0; }
+  :root {
+    --ink: #0b0b0b; --ink2: #52514e; --rule: #e4e3df; --surface: #fcfcfb;
+    --blue: #2a78d6; --red: #e34948; --orange: #eb6834; --band: #0d366b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 36in; height: 24in; background: var(--surface); color: var(--ink);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  header { height: 3.1in; width: 36in; background: var(--band); color: #fff; padding: 0.45in 0.7in; display: flex; justify-content: space-between; align-items: flex-end; }
+  header h1 { font-size: 96pt; letter-spacing: -1pt; line-height: 1; }
+  header .sub { font-size: 34pt; margin-top: 0.15in; color: #cde2fb; }
+  header .meta { text-align: right; font-size: 24pt; line-height: 1.45; color: #e8eef8; }
+  header .meta b { color: #fff; }
+  main { display: grid; grid-template-columns: 7.4in 11in 8.4in 6.45in; gap: 0.45in; padding: 0.5in 0.7in 0; height: 20.9in; }
+  section { margin-bottom: 0.45in; }
+  .col { display: flex; flex-direction: column; }
+  h2 { font-size: 38pt; color: var(--band); border-bottom: 4pt solid var(--band); padding-bottom: 6pt; margin-bottom: 10pt; }
+  h3 { font-size: 31pt; margin: 2pt 0 8pt; line-height: 1.15; }
+  .q { font-size: 19pt; font-weight: 700; color: var(--blue); letter-spacing: 1pt; text-transform: uppercase; }
+  p, li { font-size: 22pt; line-height: 1.33; }
+  ul { padding-left: 0.3in; } li { margin-bottom: 6pt; }
+  img { width: 100%; display: block; margin: 6pt 0; }
+  .take { background: #eef4fc; border-left: 8pt solid var(--blue); padding: 12pt 16pt; font-size: 22pt; line-height: 1.33; }
+  .take.red { background: #fdeeee; border-left-color: var(--red); }
+  .big { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; margin: 8pt 0 4pt; }
+  .big div { background: #f3f2ef; padding: 10pt 12pt; }
+  .big strong { display: block; font-size: 46pt; color: var(--band); line-height: 1.05; }
+  .big span { font-size: 17pt; color: var(--ink2); }
+  .rec li { font-size: 22pt; margin-bottom: 10pt; }
+  .rec b { color: var(--band); }
+  .small { font-size: 17pt; line-height: 1.3; color: var(--ink2); }
+  .ai { border: 2pt solid var(--rule); padding: 10pt 12pt; }
+  .ai p { font-size: 17pt; color: var(--ink2); }
+  .twofig { display: grid; grid-template-columns: 6.6in 1fr; gap: 0.3in; align-items: start; }
+  .side .big { grid-template-columns: 1fr; }
+  .side .big strong { font-size: 54pt; }
+  .side .big span { font-size: 18pt; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Spokes &amp; Flows</h1>
+    <div class="sub">Where does New York's Citi Bike system struggle, and when?</div>
+  </div>
+  <div class="meta">
+    <b>Team 2</b> · Harshith Kori Raj (hk4488) · Lakshmi Hukunda Raju (lh4140)<br>
+    CS-GY 6313 B Information Visualization · NYU Tandon · Fall 2026<br>
+    Code, data and live dashboard: <b>github.com/HarshithKoriRaj/spokesnflows</b>
+  </div>
+</header>
+
+<main>
+  <!-- Column 1 -->
+  <div class="col">
+    <section>
+      <h2>Problem &amp; motivation</h2>
+      <p>Citi Bike works only if there is a bike at the start and an open dock at the end. Riders move bikes in one direction at rush hour, so some stations run empty while others fill up. We wanted to show a <b>network planner</b> (for example NYC DOT or a community board) where and when that happens, and why.</p>
+    </section>
+    <section>
+      <h2>Data</h2>
+      <div class="big">
+        <div><strong>11.8M</strong><span>cleaned trips, Jan · Jul · Oct 2025</span></div>
+        <div><strong>2,272</strong><span>stations with dock capacity</span></div>
+        <div><strong>122</strong><span>neighborhoods with stations (2020 NTAs)</span></div>
+        <div><strong>93</strong><span>days of Central Park weather</span></div>
+      </div>
+      <p class="small">Sources: Citi Bike trip histories and GBFS feed (Lyft); NYC Dept. of City Planning NTAs; NOAA NCEI daily weather. Processed with Python + DuckDB; interactive views in D3.</p>
+    </section>
+    <section>
+      <span class="q">Q1 · When do people ride?</span>
+      <h3>Members commute; casual riders don't</h3>
+      <img src="figures/q1_profiles.svg" alt="Hourly trips per day for members and casual riders, weekday and weekend">
+      <div class="take">Members make 83% of trips, with sharp peaks at <b>08:00 and 17:00</b>. Casual riders peak on <b>Saturday afternoons</b>, and 37% of their trips fall on weekends (24% for members).</div>
+    </section>
+  </div>
+
+  <!-- Column 2: hero -->
+  <div class="col">
+    <section>
+      <span class="q">Q2 · Where and when do stations gain or lose bikes?</span>
+      <h3>By 11:00, homes have emptied and offices have filled</h3>
+      <div class="twofig">
+        <img src="figures/q2_map.svg" alt="Map of station net trips per dock by 11:00 on weekdays">
+        <div class="side">
+          <div class="big">
+            <div><strong>219</strong><span>of 2,208 stations swing by ≥ half their docks before 11:00</span></div>
+            <div><strong>+3.3</strong><span>trips per dock gained at Dock 72 Way, Brooklyn Navy Yard</span></div>
+            <div><strong>±0.43</strong><span>largest swing left by midnight: the strain clears within the day</span></div>
+          </div>
+          <p class="small" style="margin-top:10pt"><b>Net trips per dock</b> = (arrivals − departures) ÷ docks, summed from midnight and averaged over weekdays. This is rider pressure, not inventory: staff rebalancing is not in the public data.</p>
+        </div>
+      </div>
+      <img src="figures/q2_rank.svg" alt="Stations with the largest losses and gains by 11:00" style="margin-top:12pt">
+      <div class="take red">Residential stations in the <b>East Village, Upper West Side and Hell's Kitchen drain</b> each weekday morning, while <b>Midtown, Tribeca and the Navy Yard fill</b>. The evening rush reverses the flow. Weekend swings are about ⅓ the size.</div>
+    </section>
+  </div>
+
+  <!-- Column 3 -->
+  <div class="col">
+    <section>
+      <span class="q">Q3 · Where do those trips come from?</span>
+      <h3>Short hops into Midtown</h3>
+      <img src="figures/q3_flows.svg" alt="Top morning-peak neighborhood-to-neighborhood flows">
+      <div class="take">Only <b>9–10% of trips cross a borough line</b>. Morning corridors run from Chelsea, Hell's Kitchen and Murray Hill into Midtown and reverse at 17:00. The top borough crossing is Greenpoint → Long Island City, not a Manhattan bridge.</div>
+    </section>
+    <section>
+      <span class="q">Q4 · How much do weather and season matter?</span>
+      <h3>Season sets the level; rain sets the day</h3>
+      <img src="figures/q4_weather.svg" alt="Average trips by month and daily trips against precipitation">
+      <div class="take">July averages 2.3× January's ridership. Within a month, <b>rain</b> matters more than temperature: days with ≥0.25 in of rain ran at <b>74% of normal</b> vs 104% on dry days. Associations only.</div>
+    </section>
+  </div>
+
+  <!-- Column 4 -->
+  <div class="col">
+    <section>
+      <span class="q">Q5 · Do e-bike trips differ?</span>
+      <h3>E-bikes now carry 71% of trips</h3>
+      <img src="figures/q5_distance.svg" alt="Distance distribution by bike type">
+      <div class="take">Members' median e-bike trip is <b>1.63 km vs 1.06 km</b> on a classic bike (+54%), but takes only ~1 minute longer (straight-line distance).</div>
+    </section>
+    <section>
+      <h2>Conclusions &amp; recommendations</h2>
+      <ul class="rec">
+        <li><b>Rebalance on the commute clock:</b> 06–10 and 16–19 on weekdays. Imbalance mostly clears by midnight.</li>
+        <li><b>Focus on ~220 stations</b> in a few Manhattan neighborhoods and the Navy Yard, where adding docks or valet service would help most.</li>
+        <li><b>Plan for longer e-bike trips:</b> more trips between neighborhoods and more charging demand where riders arrive.</li>
+        <li><b>Use rainy days</b> (25–30% below normal) for maintenance.</li>
+      </ul>
+      <p class="small" style="margin-top:8pt">Limits: trips, not inventory · 2026 dock snapshot applied to 2025 trips · three months only.</p>
+    </section>
+    <section class="ai">
+      <p><b>AI disclosure.</b> Claude Opus 5.5 (Anthropic) and GitHub Copilot helped with pipeline scaffolding, D3 and poster code, figure scripts and drafting text. The team chose the questions and encodings, checked every number against the data, and wrote and approved the conclusions. Full statement: README and write-up.</p>
+    </section>
+  </div>
+</main>
+</body>
+</html>
