@@ -23,20 +23,20 @@
   h2 { font-size: 38pt; color: var(--band); border-bottom: 4pt solid var(--band); padding-bottom: 6pt; margin-bottom: 10pt; }
   h3 { font-size: 31pt; margin: 2pt 0 8pt; line-height: 1.15; }
   .q { font-size: 19pt; font-weight: 700; color: var(--blue); letter-spacing: 1pt; text-transform: uppercase; }
-  p, li { font-size: 22pt; line-height: 1.33; }
+  p, li { font-size: 24pt; line-height: 1.36; }
   ul { padding-left: 0.3in; } li { margin-bottom: 6pt; }
   img { width: 100%; display: block; margin: 6pt 0; }
-  .take { background: #eef4fc; border-left: 8pt solid var(--blue); padding: 12pt 16pt; font-size: 22pt; line-height: 1.33; }
+  .take { background: #eef4fc; border-left: 8pt solid var(--blue); padding: 14pt 18pt; font-size: 24pt; line-height: 1.36; }
   .take.red { background: #fdeeee; border-left-color: var(--red); }
   .big { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; margin: 8pt 0 4pt; }
   .big div { background: #f3f2ef; padding: 10pt 12pt; }
   .big strong { display: block; font-size: 46pt; color: var(--band); line-height: 1.05; }
   .big span { font-size: 17pt; color: var(--ink2); }
-  .rec li { font-size: 22pt; margin-bottom: 10pt; }
+  .rec li { font-size: 25pt; margin-bottom: 16pt; }
   .rec b { color: var(--band); }
-  .small { font-size: 17pt; line-height: 1.3; color: var(--ink2); }
+  .small { font-size: 19pt; line-height: 1.3; color: var(--ink2); }
   .ai { border: 2pt solid var(--rule); padding: 10pt 12pt; }
-  .ai p { font-size: 17pt; color: var(--ink2); }
+  .ai p { font-size: 19pt; color: var(--ink2); }
   .twofig { display: grid; grid-template-columns: 6.6in 1fr; gap: 0.3in; align-items: start; }
   .side .big { grid-template-columns: 1fr; }
   .side .big strong { font-size: 54pt; }
@@ -66,12 +66,12 @@
     <section>
       <h2>Data</h2>
       <div class="big">
-        <div><strong>11.8M</strong><span>cleaned trips, Jan · Jul · Oct 2025</span></div>
-        <div><strong>2,272</strong><span>stations with dock capacity</span></div>
-        <div><strong>122</strong><span>neighborhoods with stations (2020 NTAs)</span></div>
-        <div><strong>93</strong><span>days of Central Park weather</span></div>
+        <div><strong>11.8M</strong><span>Citi Bike trips, Jan · Jul · Oct 2025</span></div>
+        <div><strong>2,272</strong><span>stations with dock counts</span></div>
+        <div><strong>122</strong><span>NYC neighborhoods (2020 NTAs)</span></div>
+        <div><strong>93</strong><span>days of NOAA weather</span></div>
       </div>
-      <p class="small">Sources: Citi Bike trip histories and GBFS feed (Lyft); NYC Dept. of City Planning NTAs; NOAA NCEI daily weather. Processed with Python + DuckDB; interactive views in D3.</p>
+      <p class="small">Processed with Python + DuckDB; interactive dashboard in D3.</p>
     </section>
     <section>
       <span class="q">Q1 · When do people ride?</span>
@@ -94,10 +94,10 @@
             <div><strong>+3.3</strong><span>trips per dock gained at Dock 72 Way, Brooklyn Navy Yard</span></div>
             <div><strong>±0.43</strong><span>largest swing left by midnight: the strain clears within the day</span></div>
           </div>
-          <p class="small" style="margin-top:10pt"><b>Net trips per dock</b> = (arrivals − departures) ÷ docks, summed from midnight and averaged over weekdays. This is rider pressure, not inventory: staff rebalancing is not in the public data.</p>
+          <p class="small" style="margin-top:10pt"><b>Net trips per dock</b> = (arrivals − departures) ÷ docks, summed from midnight.</p>
         </div>
       </div>
-      <img src="figures/q2_rank.svg" alt="Stations with the largest losses and gains by 11:00" style="margin-top:12pt">
+      <img src="figures/q2_rank.svg" alt="Five stations losing and five gaining the most by 11:00" style="margin-top:12pt">
       <div class="take red">Residential stations in the <b>East Village, Upper West Side and Hell's Kitchen drain</b> each weekday morning, while <b>Midtown, Tribeca and the Navy Yard fill</b>. The evening rush reverses the flow. Weekend swings are about ⅓ the size.</div>
     </section>
   </div>
@@ -134,7 +134,6 @@
         <li><b>Plan for longer e-bike trips:</b> more trips between neighborhoods and more charging demand where riders arrive.</li>
         <li><b>Use rainy days</b> (25–30% below normal) for maintenance.</li>
       </ul>
-      <p class="small" style="margin-top:8pt">Limits: trips, not inventory · 2026 dock snapshot applied to 2025 trips · three months only.</p>
     </section>
     <section class="ai">
       <p><b>AI disclosure.</b> Claude Opus 5.5 (Anthropic) and GitHub Copilot helped with pipeline scaffolding, D3 and poster code, figure scripts and drafting text. The team chose the questions and encodings, checked every number against the data, and wrote and approved the conclusions. Full statement: README and write-up.</p>

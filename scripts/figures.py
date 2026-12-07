@@ -47,7 +47,7 @@ def q1():
     h = pd.read_csv(P / "hourly_profile.csv")
     h["wk"] = np.where(h.day_name.isin(["Saturday", "Sunday"]), "Weekend", "Weekday")
     prof = h.groupby(["wk", "rider_type", "hour"]).trips_per_day.mean().reset_index()
-    fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.9), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 5.2), sharey=True)
     for ax, wk in zip(axes, ["Weekday", "Weekend"]):
         for rt, c, lab in [("member", BLUE, "Members"), ("casual", ORANGE, "Casual")]:
             d = prof[(prof.wk == wk) & (prof.rider_type == rt)]
@@ -103,14 +103,15 @@ def q2():
     save(fig, "q2_map")
 
     # Ranked bars
-    r = pd.concat([x.nsmallest(7, "cum_net_per_dock"), x.nlargest(7, "cum_net_per_dock")]).sort_values("cum_net_per_dock")
-    fig, ax = plt.subplots(figsize=(11, 5.0))
-    ax.barh(r.name, r.cum_net_per_dock, color=np.where(r.cum_net_per_dock < 0, RED, BLUE), height=0.62)
+    r = pd.concat([x.nsmallest(5, "cum_net_per_dock"), x.nlargest(5, "cum_net_per_dock")]).sort_values("cum_net_per_dock")
+    fig, ax = plt.subplots(figsize=(10.4, 6.6))
+    ax.barh(r.name, r.cum_net_per_dock, color=np.where(r.cum_net_per_dock < 0, RED, BLUE), height=0.66)
+    ax.tick_params(axis="y", labelsize=18)
     ax.axvline(0, color=INK2, lw=0.8)
     ax.set_xlabel("Net trips per dock by 11:00 (weekday)"); ax.grid(axis="y", visible=False)
     for i, v in enumerate(r.cum_net_per_dock):
         ax.text(v + (0.05 if v > 0 else -0.05), i, f"{v:+.2f}", va="center", ha="left" if v > 0 else "right",
-                fontsize=13, color=INK2)
+                fontsize=17, color=INK2)
     ax.set_xlim(-1.5, 3.8)
     ax.set_title("Biggest losers and gainers by 11:00 on a weekday", loc="left")
     save(fig, "q2_rank")
@@ -119,7 +120,7 @@ def q2():
 def q3():
     od = pd.read_csv(P / "od_nta.csv")
     od["cross"] = od.crosses_borough.astype(str) == "True"
-    d = od[(od.period == "weekday_am_peak") & (od.start_nta != od.end_nta)].nlargest(10, "trips_per_day")
+    d = od[(od.period == "weekday_am_peak") & (od.start_nta != od.end_nta)].nlargest(7, "trips_per_day")
     gp = od[(od.period == "weekday_am_peak") & od.cross].nlargest(1, "trips_per_day")
     d = pd.concat([d, gp]).iloc[::-1]
     short = lambda s: s.replace("Midtown South-Flatiron-Union Square", "Flatiron–Union Sq") \
@@ -127,12 +128,15 @@ def q3():
         .replace("Long Island City-Hunters Point", "Long Island City").replace("Financial District-Battery Park City", "Financial District") \
         .replace("East Midtown-Turtle Bay", "East Midtown").replace("Upper West Side-Lincoln Square", "Lincoln Square") \
         .replace("SoHo-Little Italy-Hudson Square", "SoHo").replace("Murray Hill-Kips Bay", "Murray Hill").replace("Tribeca-Civic Center", "Tribeca")
-    labels = [f"{short(a)}  to  {short(b)}" for a, b in zip(d.start_nta_name, d.end_nta_name)]
-    fig, ax = plt.subplots(figsize=(8.4, 6.0))
-    ax.barh(labels, d.trips_per_day, color=np.where(d.cross, ORANGE, BLUE), height=0.62)
+    tiny = lambda s: short(s).replace("Chelsea–Hudson Yds", "Chelsea").replace("Flatiron–Union Sq", "Flatiron") \
+        .replace("Long Island City", "LIC").replace("Greenwich Village", "Greenwich Vil.")
+    labels = [f"{tiny(a)} to {tiny(b)}" for a, b in zip(d.start_nta_name, d.end_nta_name)]
+    fig, ax = plt.subplots(figsize=(8.0, 6.8))
+    ax.barh(labels, d.trips_per_day, color=np.where(d.cross, ORANGE, BLUE), height=0.66)
+    ax.tick_params(axis="y", labelsize=18)
     ax.grid(axis="y", visible=False); ax.set_xlabel("Trips per weekday, 07:00–09:59")
     for i, v in enumerate(d.trips_per_day):
-        ax.text(v + 3, i, f"{v:.0f}", va="center", fontsize=13, color=INK2)
+        ax.text(v + 3, i, f"{v:.0f}", va="center", fontsize=16, color=INK2)
     from matplotlib.patches import Patch
     ax.legend(handles=[Patch(color=BLUE, label="Within one borough"), Patch(color=ORANGE, label="Crosses a borough line")],
               loc="upper left", bbox_to_anchor=(0, -0.13), ncol=2)
