@@ -14,7 +14,7 @@ where to add docks).
 | Deliverable | Where |
 |-------------|-------|
 | Interactive D3 dashboard (final) | [`final/index.html`](final/index.html), see [how to view it](#2-view-the-final-visualizations) |
-| Poster (36 × 24 in, digitized) | [`poster/poster.pdf`](poster/poster.pdf) · source [`poster/poster.html`](poster/poster.html) |
+| Poster (30 × 20 in, digitized) | [`poster/poster.pdf`](poster/poster.pdf) · source [`poster/poster.html`](poster/poster.html) |
 | Summary write-up | [`report/final_writeup.pdf`](report/final_writeup.pdf) (source [`report/final_writeup.html`](report/final_writeup.html)) |
 | Data pipeline | [`scripts/download.py`](scripts/download.py), [`scripts/build.py`](scripts/build.py) |
 | Visualization code | [`final/charts.js`](final/charts.js) (D3), [`scripts/figures.py`](scripts/figures.py) (poster and write-up figures) |
@@ -87,7 +87,7 @@ CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 "$CHROME" --headless=new --no-pdf-header-footer --print-to-pdf=report/final_writeup.pdf "file://$PWD/report/final_writeup.html"
 ```
 
-The poster PDF is vector, 36 × 24 in, in RGB. Most print shops convert to CMYK on intake. If yours asks for a CMYK
+The poster PDF is vector, 30 × 20 in, in RGB. Most print shops convert to CMYK on intake. If yours asks for a CMYK
 file, convert it with Acrobat ("Convert Colors") or Ghostscript.
 
 ## 3. Previous milestones
@@ -175,5 +175,5 @@ below were done with Claude. Shares are qualitative estimates; we did not track 
 
 **Purpose.** We used AI to speed up implementation (code and layout), draft text and compute summary statistics. The
 team set the scope, audience and questions, chose the visual encodings, reviewed and corrected all AI output, checked
-the data and numbers, and made every final interpretation and submission decision. The poster carries a short version
-of this statement and points here for the full one.
+the data and numbers, and made every final interpretation and submission decision. The poster points here for this
+statement.

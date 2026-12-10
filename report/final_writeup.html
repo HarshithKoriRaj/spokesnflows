@@ -35,7 +35,7 @@ Harshith Kori Raj (hk4488) · Lakshmi Hukunda Raju (lh4140)</div>
 <ul>
   <li><b>GitHub repository:</b> <a href="https://github.com/HarshithKoriRaj/spokesnflows">github.com/HarshithKoriRaj/spokesnflows</a></li>
   <li><b>Interactive D3 dashboard (final):</b> <a href="https://github.com/HarshithKoriRaj/spokesnflows/tree/main/final"><code>final/index.html</code></a>. Run <code>python3 -m http.server 8000</code> from the repository root and open <code>http://localhost:8000/final/index.html</code>.</li>
-  <li><b>Poster (36 × 24 in):</b> <a href="https://github.com/HarshithKoriRaj/spokesnflows/blob/main/poster/poster.pdf"><code>poster/poster.pdf</code></a></li>
+  <li><b>Poster (30 × 20 in):</b> <a href="https://github.com/HarshithKoriRaj/spokesnflows/blob/main/poster/poster.pdf"><code>poster/poster.pdf</code></a></li>
   <li><b>Code:</b> <a href="https://github.com/HarshithKoriRaj/spokesnflows/blob/main/scripts/download.py"><code>scripts/download.py</code></a>, <a href="https://github.com/HarshithKoriRaj/spokesnflows/blob/main/scripts/build.py"><code>scripts/build.py</code></a> (data pipeline), <a href="https://github.com/HarshithKoriRaj/spokesnflows/blob/main/scripts/figures.py"><code>scripts/figures.py</code></a> (poster figures), <a href="https://github.com/HarshithKoriRaj/spokesnflows/blob/main/final/charts.js"><code>final/charts.js</code></a> (D3 views)</li>
   <li><b>Previous milestones:</b> Milestone 2 report <a href="https://github.com/HarshithKoriRaj/spokesnflows/blob/main/report/milestone2.pdf"><code>report/milestone2.pdf</code></a>; Milestone 3 <a href="https://github.com/HarshithKoriRaj/spokesnflows/tree/main/milestone3"><code>milestone3</code></a>; Milestone 4 <a href="https://github.com/HarshithKoriRaj/spokesnflows/tree/main/milestone4"><code>milestone4</code></a>. The README lists the commit for each.</li>
 </ul>
@@ -58,32 +58,32 @@ Harshith Kori Raj (hk4488) · Lakshmi Hukunda Raju (lh4140)</div>
 
 <div class="q-block">
 <h3>Q1 · Members commute; casual riders don't</h3>
-<figure class="half"><img src="../poster/figures/q1_profiles.png" alt="Hourly profiles"><figcaption>Average trips per day by hour, members vs casual riders, weekdays and weekends.</figcaption></figure>
+<figure class="half"><img src="../poster/figures/q1_profiles.png" alt="Hourly profiles" style="width:62%"><figcaption>Average trips per day by hour, members vs casual riders, weekdays and weekends.</figcaption></figure>
 <div class="ans">Members make 83% of trips and show two sharp weekday peaks: about 9,600 trips/day in the 08:00 hour and 11,500 at 17:00, against about 5,300 at 13:00. Casual riders have no morning peak and are busiest on Saturday at 15:00. Weekends carry 37% of casual riders' weekly trips but only 24% of members'.</div>
 </div>
 
 <div class="q-block">
 <h3>Q2 · By 11:00, homes have emptied and offices have filled</h3>
 <figure class="half"><img src="../poster/figures/q2_map.png" alt="Net flow map" style="width:52%"><figcaption>Net trips per dock from midnight to 11:00, average weekday. Red stations lose bikes; blue stations gain them.</figcaption></figure>
-<figure><img src="../poster/figures/q2_rank.png" alt="Ranked stations" style="width:85%;display:block;margin:0 auto"><figcaption>Largest losses and gains by 11:00 on a weekday.</figcaption></figure>
+<figure><img src="../poster/figures/q2_rank.png" alt="Ranked stations" style="width:81%;display:block;margin:0 auto"><figcaption>Largest losses and gains by 11:00 on a weekday.</figcaption></figure>
 <div class="ans">Imbalance is a weekday-morning flow from homes to offices. By 11:00, 219 of 2,208 stations have gained or lost trips equal to at least half their docks. Residential Manhattan stations lose the most (E 20 St &amp; FDR Dr, W 50 St &amp; 9 Ave, W 84 St &amp; Amsterdam Ave: about −0.85 per dock). Job centres gain the most (Dock 72 Way, Brooklyn Navy Yard: +3.3; North Moore St, Tribeca: +2.5). By neighborhood, the East Village loses about 770 trips/day between 07:00 and 09:59 while Midtown–Times Square gains about 1,150; the evening peak reverses both. By midnight no station is beyond ±0.43 per dock, so the strain builds and clears within the day. Weekend swings are about a third of the weekday size.<br><b>Worked example (dashboard default).</b> E 20 St &amp; FDR Dr (Stuyvesant Town, 63 docks), weekday, by 11:00: riders take about 22 bikes in the 07:00 hour and 25 in the 08:00 hour while only 6–7 arrive, so the station loses about 55 bikes net (−0.88 per dock), nearly its full capacity. Its hourly profile shows departures far above arrivals from 06:00 to 09:00 and the reverse after 16:00 (28 arrivals vs 16 departures at 17:00), ending the day at −0.06. Dock 72 Way &amp; Market St (Navy Yard, 22 docks) is the mirror image: 28 arrivals and 1 departure at 08:00, about 72 bikes into 22 docks by 11:00, which is only possible with staff clearing bikes.<br><b>Why.</b> The losing stations sit in dense residential areas, several a long walk from the subway; the gaining ones sit in job centres such as the Navy Yard, which has no subway stop. The same riders return in the evening, so the stress happens within the day rather than building up over it.</div>
 </div>
 
 <div class="q-block">
 <h3>Q3 · The most common trips are short hops into Midtown</h3>
-<figure class="half"><img src="../poster/figures/q3_flows.png" alt="Top flows"><figcaption>Busiest origin → destination neighborhood pairs in the weekday AM peak (07:00–09:59), trips per day; orange marks a borough crossing.</figcaption></figure>
+<figure class="half"><img src="../poster/figures/q3_flows.png" alt="Top flows" style="width:61%"><figcaption>Busiest origin → destination neighborhood pairs in the weekday AM peak (07:00–09:59), trips per day; orange marks a borough crossing.</figcaption></figure>
 <div class="ans">Only 9–10% of trips cross a borough line in any period (6–7% cross the East River), and about 21–23% stay within one neighborhood. In the AM peak the most common pairs run into Midtown (Chelsea → Flatiron/Union Square ≈240/day; Chelsea → Times Square ≈231; Hell's Kitchen → Times Square ≈227). In the PM peak the same pairs reverse (Times Square → Chelsea ≈286; Flatiron → Chelsea ≈281), and these short one-way commutes are the trips behind the Q2 imbalance. Even the 15 busiest pairs carry only about 11% of AM-peak trips, so the imbalance is the sum of many small one-way pairs, which is why rebalancing is best planned per station. On weekends Williamsburg ↔ Greenpoint is the top pair (≈880/day each way). The busiest borough crossing is Greenpoint → Long Island City (≈115/day in the AM peak) over the short, flat Pulaski Bridge, not a Manhattan bridge.<br><b>Why.</b> Chelsea and Hell's Kitchen are dense residential areas beside Midtown's offices; 1–3 km trips are too short for the subway but long to walk. Most borough crossings mean a long bridge climb, so few riders make them.</div>
 </div>
 
 <div class="q-block">
 <h3>Q4 · Season sets the level; rain sets the day</h3>
-<figure class="half"><img src="../poster/figures/q4_weather.png" alt="Weather"><figcaption>Average trips per day by month, and each day's trips as a percentage of its month's average against precipitation.</figcaption></figure>
+<figure class="half"><img src="../poster/figures/q4_weather.png" alt="Weather" style="width:63%"><figcaption>Average trips per day by month, and each day's trips as a percentage of its month's average against precipitation.</figcaption></figure>
 <div class="ans">Average daily trips were about 68,500 in January, 152,400 in October and 160,500 in July. Across months the daily high correlates strongly with trips (r = 0.82), but that mixes season with weather. Within a month, temperature matters in January and October (r ≈ 0.4) and not at all in July (r ≈ −0.05). Precipitation is the more consistent signal (r = −0.32, −0.48 and −0.76). Days with at least 0.25 in of rain averaged 74% of their month's norm, against 104% on dry days. Casual riders fell further on those days (63% of normal) than members (77%).<br><b>Why.</b> Many commutes happen whatever the weather, but rain makes riding unpleasant and the subway is an easy alternative; casual riders' optional trips drop most. In July it is already warm enough, so heat adds nothing. These are associations, not causal estimates.</div>
 </div>
 
 <div class="q-block">
 <h3>Q5 · E-bikes carry most trips and go further</h3>
-<figure class="half"><img src="../poster/figures/q5_distance.png" alt="Distance"><figcaption>Share of each bike type's trips by straight-line distance (0.25 km bins).</figcaption></figure>
+<figure class="half"><img src="../poster/figures/q5_distance.png" alt="Distance" style="width:49%"><figcaption>Share of each bike type's trips by straight-line distance (0.25 km bins).</figcaption></figure>
 <div class="ans">E-bikes carry 71% of trips, a similar share in every month. Members' median straight-line trip is 1.63 km on an e-bike and 1.06 km on a classic bike (+54%), with 90th percentiles of 4.4 km and 3.1 km. The median duration rises only from 7.5 to 8.5 minutes, and the two distributions cross at about 1.5 km.<br><b>Why.</b> Pedal assist removes most of the effort on bridges and hills, so riders use e-bikes for trips they would not pedal and arrive in about the same time.</div>
 </div>
 
