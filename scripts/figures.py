@@ -30,7 +30,7 @@ plt.rcParams.update({
     "font.family": "sans-serif",
     "font.sans-serif": ["Helvetica Neue", "Helvetica", "Arial", "DejaVu Sans"],
     "font.size": 16, "axes.edgecolor": GRID, "axes.labelcolor": INK2, "axes.titlesize": 18,
-    "axes.labelsize": 16, "xtick.labelsize": 15, "ytick.labelsize": 15, "legend.fontsize": 15,
+    "axes.labelsize": 16, "xtick.labelsize": 16, "ytick.labelsize": 16, "legend.fontsize": 16,
     "axes.titleweight": "bold", "axes.titlecolor": INK, "xtick.color": INK2, "ytick.color": INK2,
     "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": GRID,
     "grid.linewidth": 0.8, "axes.axisbelow": True, "legend.frameon": False, "svg.fonttype": "none",
@@ -60,9 +60,9 @@ def q1():
         ax.set_xlim(0, 30); ax.set_xlabel("Hour of day")
     axes[0].set_ylabel("Trips per day"); axes[0].set_ylim(0, 14500); axes[0].set_yticks([0, 4000, 8000, 12000])
     axes[0].yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v/1000:.0f}k" if v else "0"))
-    axes[0].annotate("08:00\n≈9.6k/day", xy=(8, 9618), xytext=(0.5, 11000), fontsize=14, color=INK,
+    axes[0].annotate("08:00\n≈9.6k/day", xy=(8, 9618), xytext=(0.5, 11000), fontsize=15, color=INK,
                      arrowprops=dict(arrowstyle="-", color=INK2, lw=0.8))
-    axes[0].annotate("17:00 ≈11.5k/day", xy=(17, 11478), xytext=(10.5, 13000), fontsize=14, color=INK,
+    axes[0].annotate("17:00 ≈11.5k/day", xy=(17, 11478), xytext=(10.5, 13000), fontsize=15, color=INK,
                      arrowprops=dict(arrowstyle="-", color=INK2, lw=0.8))
     save(fig, "q1_profiles")
 
@@ -95,7 +95,7 @@ def q2():
                         ("Upper West Side", -73.975, 40.789), ("Tribeca", -74.013, 40.718),
                         ("Navy Yard", -73.968, 40.700)]:
         left = lab == "Tribeca"
-        ax.annotate(lab, (lo, la), xytext=(-8 if left else 8, 0), textcoords="offset points", fontsize=14, color=INK,
+        ax.annotate(lab, (lo, la), xytext=(-8 if left else 8, 0), textcoords="offset points", fontsize=15, color=INK,
                     fontweight="bold", va="center", ha="right" if left else "left",
                     path_effects=[matplotlib.patheffects.withStroke(linewidth=3, foreground="white")])
     cb = fig.colorbar(sc, ax=ax, orientation="horizontal", fraction=0.035, pad=0.02, ticks=[-1, 0, 1])
@@ -106,14 +106,14 @@ def q2():
 
     # Ranked bars
     r = pd.concat([x.nsmallest(5, "cum_net_per_dock"), x.nlargest(5, "cum_net_per_dock")]).sort_values("cum_net_per_dock")
-    fig, ax = plt.subplots(figsize=(7.2, 5.0))
+    fig, ax = plt.subplots(figsize=(6.9, 6.6))
     ax.barh(r.name, r.cum_net_per_dock, color=np.where(r.cum_net_per_dock < 0, RED, BLUE), height=0.66)
     ax.tick_params(axis="y", labelsize=16)
     ax.axvline(0, color=INK2, lw=0.8)
     ax.set_xlabel("Net trips per dock by 11:00 (weekday)"); ax.grid(axis="y", visible=False)
     for i, v in enumerate(r.cum_net_per_dock):
         ax.text(v + (0.05 if v > 0 else -0.05), i, f"{v:+.2f}", va="center", ha="left" if v > 0 else "right",
-                fontsize=15, color=INK2)
+                fontsize=16, color=INK2)
     ax.set_xlim(-1.5, 3.8)
     ax.set_title("Biggest losers and gainers by 11:00", loc="left")
     save(fig, "q2_rank")
@@ -138,7 +138,7 @@ def q3():
     ax.tick_params(axis="y", labelsize=16)
     ax.grid(axis="y", visible=False); ax.set_xlabel("Trips per weekday, 07:00–09:59")
     for i, v in enumerate(d.trips_per_day):
-        ax.text(v + 3, i, f"{v:.0f}", va="center", fontsize=15, color=INK2)
+        ax.text(v + 3, i, f"{v:.0f}", va="center", fontsize=16, color=INK2)
     from matplotlib.patches import Patch
     ax.legend(handles=[Patch(color=BLUE, label="Same borough"), Patch(color=ORANGE, label="Crosses a borough")],
               loc="upper right", bbox_to_anchor=(1, -0.14), ncol=2, handlelength=1, columnspacing=0.8)
@@ -156,7 +156,7 @@ def q4():
     avg = d.groupby("m").agg(trips=("trips", "mean"), t=("tmax_f", "mean"))
     a.bar(avg.index, avg.trips, color=[cols[m] for m in avg.index], width=0.6)
     for i, (m, r) in enumerate(avg.iterrows()):
-        a.text(i, r.trips + 3000, f"{r.trips/1000:.0f}k", ha="center", fontsize=14, color=INK)
+        a.text(i, r.trips + 3000, f"{r.trips/1000:.0f}k", ha="center", fontsize=15, color=INK)
     a.set_xticks(range(3)); a.set_xticklabels([f"{m[:3]}\n{r.t:.0f}°F" for m, r in avg.iterrows()])
     a.set_ylim(0, 180000); a.grid(axis="x", visible=False)
     a.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v/1000:.0f}k" if v else "0"))
@@ -168,7 +168,7 @@ def q4():
     b.set_title("By daily rain", loc="left"); b.legend(loc="upper right", title=None, handletextpad=0.2)
     lo = d.loc[d.pct.idxmin()]
     b.annotate("13 Oct: holiday + rain,\n40% of normal", xy=(lo.precip_in, lo.pct), xytext=(0.95, 56),
-               fontsize=14, arrowprops=dict(arrowstyle="-", color=INK2, lw=0.8))
+               fontsize=15, arrowprops=dict(arrowstyle="-", color=INK2, lw=0.8))
     save(fig, "q4_weather")
 
 
